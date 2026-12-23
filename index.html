@@ -816,8 +816,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.poisoned": "{name}は どくに なった！",
       "battle.poison_x2": "（2じゅう）",
       "battle.down": "{name}は たたかえなくなった！",
-      "battle.judge": "{n}ターンで けっちゃくが つかなかった。のこりHPの わりあいが おおい {name}の かち！",
-      "battle.judge_even": "{n}ターンで けっちゃくが つかなかった。のこりHPの わりあいが おなじなので、くじで {name}の かち！",
+      "battle.judge": "{n}ターンで けっちゃくが つかなかった。あたえた ダメージの ごうけいが おおい {name}の かち！（{w} たい {l}）",
+      "battle.judge_even": "{n}ターンで けっちゃくが つかなかった。あたえた ダメージの ごうけいが おなじ（{w}）なので、さきに ダメージを あたえた {name}の かち！",
+      "battle.judge_none": "{n}ターンで けっちゃくが つかなかった。どちらも ダメージを あたえていないので、くじで {name}の かち！",
       "battle.barrier_raise": "{name}は 反射バリアを はった！",
       "battle.barrier_x2": "（2まい）",
       "battle.healed": "{name}は HPが {n} かいふく！",
@@ -881,7 +882,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "おと・ことば・この あそびかた",
       "guide.b1": "しゃしんや がぞうを 16×16の ドット戦士に かえて、とくぎで たたかう ゲームだよ。\nがぞうは この たんまつの 中だけで けいさんして、どこにも おくらない。\nことばは この上の「ことば / Language」で えらべるよ。あとからでも 下の 🌐 で かえられる。",
       "guide.b2": "タイトルの「🗡 ひとりで（5れんせん）」を おして、「やさしい」を えらぼう。\n「📷 カメラ」で しゃしんを とるか、「🖼 がぞう」で えらぶと、ドット戦士が できるよ。\nしゃしんの あか・みどり・あおの おおさで「こうげき」「ぼうぎょ」「すばやさ」が きまる。とくぎ4つと ちから2つは ランダム。\nきに いらなければ「↺ とりなおす」。きまったら「これで たたかう ▶」。",
-      "guide.b3": "じぶんの ばんに なったら、4つの とくぎから 1つを おそう。ボタンの 中に、とくぎの せつめいも 出ているよ。\nあいての HPを 0に したら かち。\nやめたい ときは「🏳 こうさん」（まけに なる）。\nひとりで たたかう ときは、上の「バトルスピード」で はやさを かえられる。",
+      "guide.b3": "じぶんの ばんに なったら、4つの とくぎから 1つを おそう。ボタンの 中に、とくぎの せつめいも 出ているよ。\nあいての HPを 0に したら かち。\n99ターンで けっちゃくが つかない ときは、あたえた ダメージの ごうけいが おおい ほうの かち。おなじなら、さきに ダメージを あたえた ほうの かち。\nやめたい ときは「🏳 こうさん」（まけに なる）。\nひとりで たたかう ときは、上の「バトルスピード」で はやさを かえられる。",
       "guide.b4": "ひとりで あそぶと、ランダムな てきと 5かい つづけて たたかう。HPは 1せんごとに もとに もどるよ。\n5れんしょうで クリア。★の バッジが もらえて、つぎの むずかしさが ひらく（ぜんぶで 7つ）。\n7つ ぜんぶ クリアすると「♾ 無限ハチャメチャバトル」が あらわれる。まけるまで つづく やりこみモードだよ。",
       "guide.b5": "「🤝 ふたりで（1だい）」は、1Pと 2Pが じゅんばんに キャラを つくって（「1P かくてい ▶」→「たいせん スタート ▶」）、1だいを かわりばんこに つかって たたかう。\n「📱 2だいで（QRたいせん）」は、2人とも キャラを つくって「つぎへ ▶」。出てきた QRを あいてに みせて、「📷 あいての QRを よみとる」で あいての QRを うつそう。\n2人とも よみとれたら「▶ たたかう スタート」。じぶんの たんまつで あいての キャラと たたかうよ（たんまつどうしの つうしんは しない）。",
       "guide.b6": "キャラづくりの「💾 このキャラを ほぞん」で 20たいまで のこせる。「📁 ほぞんした キャラから」で よびだして「▶ つかう」。\nタイトルの「🎴 じぶんの キャラで」では、「⚔ えらんで たいせん」「🔥 ほぞんキャラ ５れんせん」と、みるだけの「🏆 ほぞんキャラ トーナメント」「📊 ほぞんキャラ そうあたりせん」（2たい いじょう）が あそべるよ。\nかんせんは「⏩ けっかまで すすめる」で 早く見られる。とちゅうで やめても つづきから できるよ。",
@@ -1146,8 +1147,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.poisoned": "{name} is poisoned!",
       "battle.poison_x2": " x2",
       "battle.down": "{name} is down!",
-      "battle.judge": "No knockout after {n} turns. {name} has the larger share of HP left and wins!",
-      "battle.judge_even": "No knockout after {n} turns. Both have the same share of HP left, so lots were drawn: {name} wins!",
+      "battle.judge": "No knockout after {n} turns. {name} dealt more total damage and wins! ({w} : {l})",
+      "battle.judge_even": "No knockout after {n} turns. Both dealt the same total damage ({w}), so {name}, who dealt damage first, wins!",
+      "battle.judge_none": "No knockout after {n} turns. Neither side dealt any damage, so lots were drawn: {name} wins!",
       "battle.barrier_raise": "{name} raised a reflect barrier!",
       "battle.barrier_x2": " x2",
       "battle.healed": "{name} healed {n} HP!",
@@ -1211,7 +1213,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "Sound, language and this guide",
       "guide.b1": "Turn a photo or image into a 16×16 pixel fighter and battle with skills.\nImages are processed only on this device and never sent anywhere.\nChoose your language above with “Language / ことば”. You can change it later with 🌐 at the bottom.",
       "guide.b2": "On the title screen, tap “🗡 Solo (5 in a row)” and choose “EASY”.\nTake a photo with “📷 Camera” or pick one with “🖼 Photo”, and your pixel fighter appears.\nHow much red, green and blue the picture has decides “ATK”, “DEF” and “SPD”. The 4 skills and 2 passives are random.\nIf you don’t like it, tap “↺ Retake”. When you’re happy, tap “Fight! ▶”.",
-      "guide.b3": "On your turn, tap one of your 4 skills. Each button also shows what the skill does.\nBring your rival’s HP to 0 to win.\nTo stop, tap “🏳 Give Up” (it counts as a loss).\nIn solo battles, change the pace with “Battle Speed” at the top.",
+      "guide.b3": "On your turn, tap one of your 4 skills. Each button also shows what the skill does.\nBring your rival’s HP to 0 to win.\nIf there is no knockout after 99 turns, whoever dealt more total damage wins. If it is the same, whoever dealt damage first wins.\nTo stop, tap “🏳 Give Up” (it counts as a loss).\nIn solo battles, change the pace with “Battle Speed” at the top.",
       "guide.b4": "In solo play you fight 5 random enemies in a row. Your HP is full again before each battle.\nWin all 5 to clear: you get a ★ badge and the next difficulty opens (7 in all).\nClear all 7 and “♾ Endless Chaos Battle” appears. It goes on until you lose.",
       "guide.b5": "“🤝 2 Players (1 device)”: 1P and 2P make fighters in turn (“Confirm 1P ▶”, then “Start Battle ▶”) and take turns on one device.\n“📱 2 Devices (QR)”: you both make a fighter and tap “Next ▶”. Show your QR to your friend, then scan theirs with “📷 Scan friend's QR”.\nWhen you have both scanned, tap “▶ Start Battle”. You battle your friend’s fighter on your own device (the devices don’t connect to each other).",
       "guide.b6": "Tap “💾 Save this character” while making a fighter to keep up to 20. Call them up with “📁 Saved characters” and tap “▶ Use”.\n“🎴 Your characters” on the title screen has “⚔ Pick & Battle” and “🔥 Saved 5-in-a-row”, plus the watch-only “🏆 Saved-Char Tournament” and “📊 Saved-Char Round Robin” (2 or more saved).\nWhile watching, “⏩ Skip to result” jumps ahead. If you stop partway, you can continue later.",
@@ -1250,8 +1252,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} ضرر",
       "battle.double_action": "{name} يتحرك مرتين!",
       "battle.down": "{name} لم يعد قادرًا على القتال!",
-      "battle.judge": "لم تُحسم المعركة بعد {n} جولة. الفوز لـ{name} لأن نسبة HP المتبقية لديه أكبر!",
-      "battle.judge_even": "لم تُحسم المعركة بعد {n} جولة. نسبة HP المتبقية متساوية، فأُجريت القرعة وفاز {name}!",
+      "battle.judge": "لم تُحسم المعركة بعد {n} جولة. الفوز لـ{name} لأن مجموع الضرر الذي ألحقه أكبر! ({w} : {l})",
+      "battle.judge_even": "لم تُحسم المعركة بعد {n} جولة. مجموع الضرر متساوٍ ({w})، فالفوز لـ{name} لأنه ألحق الضرر أولًا!",
+      "battle.judge_none": "لم تُحسم المعركة بعد {n} جولة. لم يُلحق أيٌّ منهما ضررًا، فأُجريت القرعة وفاز {name}!",
       "battle.first_strike": "{name} يهجم أولًا!",
       "battle.gave_up": "{name} استسلم…",
       "battle.healed": "{name} استعاد {n} من HP!",
@@ -1614,7 +1617,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "الصوت واللغة وهذا الدليل",
       "guide.b1": "حوّل صورة إلى مقاتل بكسل بحجم 16×16 وقاتِل بالمهارات.\nتُعالَج الصور داخل هذا الجهاز فقط ولا تُرسَل إلى أي مكان.\nاختر اللغة من «اللغة / Language» في الأعلى. ويمكنك تغييرها لاحقًا من 🌐 في الأسفل.",
       "guide.b2": "في شاشة البداية اضغط «🗡 لاعب واحد (5 معارك)» ثم اختر «سهل».\nالتقط صورة بـ«📷 كاميرا» أو اختر واحدة بـ«🖼 صورة» فيظهر مقاتلك.\nكمية الأحمر والأخضر والأزرق في الصورة تحدد «هجوم» و«دفاع» و«سرعة». أما المهارات الأربع والقدرتان فعشوائية.\nإن لم يعجبك فاضغط «↺ إعادة التصوير». وحين يعجبك اضغط «قاتل بهذا ▶».",
-      "guide.b3": "في دورك اضغط مهارة من مهاراتك الأربع. ويظهر شرح كل مهارة داخل زرها.\nأوصل نقاط HP لخصمك إلى 0 لتفوز.\nللتوقف اضغط «🏳 استسلام» (وتُحسب خسارة).\nفي معارك اللاعب الواحد غيّر السرعة من «سرعة المعركة» في الأعلى.",
+      "guide.b3": "في دورك اضغط مهارة من مهاراتك الأربع. ويظهر شرح كل مهارة داخل زرها.\nأوصل نقاط HP لخصمك إلى 0 لتفوز.\nإذا لم تُحسم المعركة بعد 99 جولة، يفوز من ألحق ضررًا أكبر في المجموع. وعند التساوي يفوز من ألحق الضرر أولًا.\nللتوقف اضغط «🏳 استسلام» (وتُحسب خسارة).\nفي معارك اللاعب الواحد غيّر السرعة من «سرعة المعركة» في الأعلى.",
       "guide.b4": "في اللعب الفردي تقاتل 5 أعداء عشوائيين على التوالي، وتعود HP كاملة قبل كل معركة.\nاربح الخمس لتجتاز المستوى: تحصل على شارة ★ ويُفتح مستوى الصعوبة التالي (7 مستويات).\nإذا اجتزت المستويات السبعة تظهر «♾ معركة الفوضى اللانهائية»، وتستمر حتى تخسر.",
       "guide.b5": "«🤝 لاعبان (جهاز واحد)»: يصنع 1P ثم 2P مقاتليهما («تأكيد 1P ▶» ثم «ابدأ المعركة ▶») ويتناوبان على جهاز واحد.\n«📱 جهازان (QR)»: يصنع كل منكما مقاتلًا ويضغط «التالي ▶». اعرض رمز QR الخاص بك على صديقك، ثم امسح رمزه بـ«📷 امسح QR صديقك».\nبعد أن يمسح كلاكما الرمز اضغط «▶ ابدأ القتال». تقاتل مقاتل صديقك على جهازك أنت (لا يتصل الجهازان ببعضهما).",
       "guide.b6": "اضغط «💾 حفظ هذا المقاتل» أثناء الصنع لتحفظ حتى 20 مقاتلًا. استدعهم بـ«📁 من المحفوظين» ثم اضغط «▶ استخدام».\nفي شاشة البداية يقدّم «🎴 بشخصياتك أنت» خيارَي «⚔ اختر وقاتل» و«🔥 5 معارك بالمحفوظين»، ومعهما للمشاهدة فقط «🏆 بطولة الشخصيات المحفوظة» و«📊 دوري الشخصيات المحفوظة» (مع مقاتلَين محفوظَين أو أكثر).\nأثناء المشاهدة، ينقلك «⏩ التقدّم إلى النتيجة» إلى النتيجة. وإذا توقفت في المنتصف يمكنك المتابعة لاحقًا.",
@@ -1653,8 +1656,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} ড্যামেজ",
       "battle.double_action": "{name}-এর ডাবল অ্যাকশন!",
       "battle.down": "{name} আর লড়তে পারবে না!",
-      "battle.judge": "{n} টার্নেও ফয়সালা হয়নি। বাকি HP-র অনুপাত বেশি বলে {name} জিতল!",
-      "battle.judge_even": "{n} টার্নেও ফয়সালা হয়নি। বাকি HP-র অনুপাত সমান, তাই লটারিতে {name} জিতল!",
+      "battle.judge": "{n} টার্নেও ফয়সালা হয়নি। মোট ড্যামেজ বেশি দিয়েছে বলে {name} জিতল! ({w} : {l})",
+      "battle.judge_even": "{n} টার্নেও ফয়সালা হয়নি। দুজনের মোট ড্যামেজ সমান ({w}), তাই আগে ড্যামেজ দেওয়া {name} জিতল!",
+      "battle.judge_none": "{n} টার্নেও ফয়সালা হয়নি। কেউই ড্যামেজ দেয়নি, তাই লটারিতে {name} জিতল!",
       "battle.first_strike": "{name} আগে আঘাত হানল!",
       "battle.gave_up": "{name} হার মানল…",
       "battle.healed": "{name} {n} HP ফিরে পেল!",
@@ -2017,7 +2021,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "শব্দ, ভাষা আর এই নির্দেশিকা",
       "guide.b1": "ছবিকে 16×16 পিক্সেল যোদ্ধা বানিয়ে কৌশল দিয়ে লড়ার খেলা।\nছবি শুধু এই ফোনের ভেতরেই হিসাব হয়, কোথাও পাঠানো হয় না।\nওপরের “ভাষা / Language” থেকে ভাষা বেছে নাও। পরে নিচের 🌐 দিয়েও বদলাতে পারবে।",
       "guide.b2": "শুরুর পর্দায় “🗡 একা (5টি লড়াই)” চাপো, তারপর “সহজ” বেছে নাও।\n“📷 ক্যামেরা” দিয়ে ছবি তোলো বা “🖼 ছবি” দিয়ে বেছে নাও, তাহলেই পিক্সেল যোদ্ধা তৈরি।\nছবিতে লাল, সবুজ আর নীল কতটা আছে তা দিয়ে “আক্রমণ”, “রক্ষণ” আর “গতি” ঠিক হয়। 4টি কৌশল আর 2টি ক্ষমতা এলোমেলোভাবে আসে।\nপছন্দ না হলে “↺ আবার তোলো”। পছন্দ হলে “এটা দিয়ে লড়ো ▶”।",
-      "guide.b3": "তোমার পালা এলে 4টি কৌশলের একটি চাপো। প্রতিটি বোতামের ভেতরেই কৌশলের ব্যাখ্যা লেখা থাকে।\nপ্রতিপক্ষের HP 0 করলে তুমি জিতবে।\nথামতে চাইলে “🏳 হার মানি” চাপো (হার হিসেবে ধরা হবে)।\nএকা লড়াইয়ের সময় ওপরের “যুদ্ধের গতি” দিয়ে গতি বদলাতে পারো।",
+      "guide.b3": "তোমার পালা এলে 4টি কৌশলের একটি চাপো। প্রতিটি বোতামের ভেতরেই কৌশলের ব্যাখ্যা লেখা থাকে।\nপ্রতিপক্ষের HP 0 করলে তুমি জিতবে।\n99 টার্নেও ফয়সালা না হলে, যে মোট বেশি ড্যামেজ দিয়েছে সে জেতে। সমান হলে, যে আগে ড্যামেজ দিয়েছে সে জেতে।\nথামতে চাইলে “🏳 হার মানি” চাপো (হার হিসেবে ধরা হবে)।\nএকা লড়াইয়ের সময় ওপরের “যুদ্ধের গতি” দিয়ে গতি বদলাতে পারো।",
       "guide.b4": "একা খেললে পরপর 5 জন এলোমেলো শত্রুর সাথে লড়তে হয়। প্রতিটি লড়াইয়ের আগে HP আবার পুরো হয়ে যায়।\n5টিই জিতলে পার: ★ ব্যাজ পাবে আর পরের কঠিনতা খুলবে (মোট 7টি)।\n7টিই পার হলে “♾ অন্তহীন হুলুস্থুল ব্যাটল” আসে, হারা পর্যন্ত চলতেই থাকে।",
       "guide.b5": "“🤝 দুজনে (1টি ফোনে)”: 1P আর 2P পালা করে যোদ্ধা বানায় (“1P চূড়ান্ত ▶”, তারপর “লড়াই শুরু ▶”), তারপর একটি ফোনে পালা করে লড়ে।\n“📱 2টি ফোনে (QR লড়াই)”: দুজনেই যোদ্ধা বানিয়ে “পরবর্তী ▶” চাপো। নিজের QR বন্ধুকে দেখাও, আর “📷 বন্ধুর QR পড়ো” দিয়ে বন্ধুরটা পড়ো।\nদুজনেরই পড়া হলে “▶ লড়াই শুরু” চাপো। নিজের ফোনেই বন্ধুর যোদ্ধার সাথে লড়বে (ফোন দুটো একে অপরের সাথে যোগাযোগ করে না)।",
       "guide.b6": "বানানোর সময় “💾 এই যোদ্ধাকে সেভ করো” চাপলে 20 জন পর্যন্ত রাখা যায়। “📁 সেভ করা থেকে” দিয়ে ডেকে “▶ ব্যবহার” চাপো।\nশুরুর পর্দার “🎴 নিজের যোদ্ধা দিয়ে”-তে আছে “⚔ বেছে নিয়ে লড়ো” আর “🔥 সেভ যোদ্ধা 5 লড়াই”, আর শুধু দেখার জন্য “🏆 সেভ করা চরিত্রদের টুর্নামেন্ট” ও “📊 সেভ করা চরিত্রদের লিগ” (2 জন বা বেশি সেভ থাকলে)।\nদেখার সময় “⏩ ফলাফলে এগিয়ে যান” দিয়ে দ্রুত ফল দেখা যায়। মাঝখানে থামলেও পরে সেখান থেকে চালানো যায়।",
@@ -2056,8 +2060,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} Schaden",
       "battle.double_action": "{name}: DOPPELAKTION!",
       "battle.down": "{name} kann nicht mehr kämpfen!",
-      "battle.judge": "Nach {n} Runden noch kein K.o. {name} hat anteilig mehr HP übrig und gewinnt!",
-      "battle.judge_even": "Nach {n} Runden noch kein K.o. Beide haben anteilig gleich viele HP, das Los entscheidet: {name} gewinnt!",
+      "battle.judge": "Nach {n} Runden noch kein K.o. {name} hat insgesamt mehr Schaden verursacht und gewinnt! ({w} : {l})",
+      "battle.judge_even": "Nach {n} Runden noch kein K.o. Beide haben gleich viel Schaden verursacht ({w}). {name} hat zuerst Schaden verursacht und gewinnt!",
+      "battle.judge_none": "Nach {n} Runden noch kein K.o. Niemand hat Schaden verursacht, das Los entscheidet: {name} gewinnt!",
       "battle.first_strike": "{name} schlägt zuerst zu!",
       "battle.gave_up": "{name} gab auf…",
       "battle.healed": "{name} heilt {n} HP!",
@@ -2420,7 +2425,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "Ton, Sprache und diese Anleitung",
       "guide.b1": "Mach aus einem Foto oder Bild einen 16×16-Pixel-Kämpfer und kämpfe mit Attacken.\nBilder werden nur auf diesem Gerät verarbeitet und nirgendwohin gesendet.\nDie Sprache wählst du oben bei „Sprache / Language“. Später geht das auch mit 🌐 unten.",
       "guide.b2": "Tippe auf dem Titelbildschirm auf „🗡 Allein (5 Kämpfe)“ und wähle „LEICHT“.\nMach mit „📷 Kamera“ ein Foto oder wähle eins mit „🖼 Bild“. Schon entsteht dein Pixel-Kämpfer.\nWie viel Rot, Grün und Blau im Bild ist, bestimmt „ANGRIFF“, „ABWEHR“ und „TEMPO“. Die 4 Attacken und 2 Kräfte sind Zufall.\nGefällt er dir nicht, tippe auf „↺ Neu aufnehmen“. Passt alles, tippe auf „Kämpfen! ▶“.",
-      "guide.b3": "Wenn du dran bist, tippe eine deiner 4 Attacken an. Jeder Knopf zeigt auch, was die Attacke macht.\nBringst du die HP des Gegners auf 0, gewinnst du.\nZum Aufhören tippe auf „🏳 Aufgeben“ (das zählt als Niederlage).\nIn Einzelkämpfen stellst du oben bei „Kampftempo“ die Geschwindigkeit ein.",
+      "guide.b3": "Wenn du dran bist, tippe eine deiner 4 Attacken an. Jeder Knopf zeigt auch, was die Attacke macht.\nBringst du die HP des Gegners auf 0, gewinnst du.\nGibt es nach 99 Runden kein K.o., gewinnt, wer insgesamt mehr Schaden verursacht hat. Bei Gleichstand gewinnt, wer zuerst Schaden verursacht hat.\nZum Aufhören tippe auf „🏳 Aufgeben“ (das zählt als Niederlage).\nIn Einzelkämpfen stellst du oben bei „Kampftempo“ die Geschwindigkeit ein.",
       "guide.b4": "Allein kämpfst du nacheinander gegen 5 zufällige Gegner. Vor jedem Kampf sind deine HP wieder voll.\nGewinnst du alle 5, hast du es geschafft: Du bekommst ein ★-Abzeichen und die nächste Stufe öffnet sich (insgesamt 7).\nSchaffst du alle 7, erscheint „♾ Endlos-Chaos-Kampf“. Er geht weiter, bis du verlierst.",
       "guide.b5": "„🤝 Zu zweit (1 Gerät)“: 1P und 2P bauen nacheinander einen Kämpfer („1P bestätigen ▶“, dann „Kampf starten ▶“) und wechseln sich an einem Gerät ab.\n„📱 2 Geräte (QR)“: Ihr baut beide einen Kämpfer und tippt auf „Weiter ▶“. Zeig deinen QR-Code, dann scanne den deines Freundes mit „📷 QR des Freundes scannen“.\nHabt ihr beide gescannt, tippe auf „▶ Kampf starten“. Du kämpfst auf deinem eigenen Gerät gegen den Kämpfer deines Freundes (die Geräte verbinden sich nicht miteinander).",
       "guide.b6": "Mit „💾 Diesen Kämpfer speichern“ behältst du bis zu 20 Kämpfer. Hol sie mit „📁 Aus gespeicherten“ und tippe auf „▶ Nehmen“.\nUnter „🎴 Deine Kämpfer“ auf dem Titelbildschirm gibt es „⚔ Wählen & kämpfen“ und „🔥 5er-Serie (gespeichert)“, dazu zum Zuschauen „🏆 Charakter-Turnier“ und „📊 Rundenturnier der Charaktere“ (ab 2 gespeicherten).\nBeim Zuschauen springt „⏩ Zum Ergebnis springen“ ans Ende. Wenn du mittendrin aufhörst, kannst du später weitermachen.",
@@ -2459,8 +2464,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} de daño",
       "battle.double_action": "¡{name}: ACCIÓN DOBLE!",
       "battle.down": "¡{name} ya no puede luchar!",
-      "battle.judge": "Tras {n} turnos no hubo K.O. Gana {name}, que conserva un porcentaje mayor de HP.",
-      "battle.judge_even": "Tras {n} turnos no hubo K.O. A ambos les queda el mismo porcentaje de HP, así que se sortea: ¡gana {name}!",
+      "battle.judge": "Tras {n} turnos no hubo K.O. ¡Gana {name}, que hizo más daño en total! ({w} : {l})",
+      "battle.judge_even": "Tras {n} turnos no hubo K.O. Ambos hicieron el mismo daño total ({w}), así que gana {name}, que hizo daño primero.",
+      "battle.judge_none": "Tras {n} turnos no hubo K.O. Nadie hizo daño, así que se sortea: ¡gana {name}!",
       "battle.first_strike": "¡{name} golpea primero!",
       "battle.gave_up": "{name} se rindió…",
       "battle.healed": "¡{name} recupera {n} HP!",
@@ -2823,7 +2829,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "Sonido, idioma y esta guía",
       "guide.b1": "Convierte una foto o imagen en un luchador píxel de 16×16 y combate con técnicas.\nLas imágenes se procesan solo en este dispositivo y no se envían a ningún sitio.\nElige el idioma arriba en «Idioma / Language». Luego también puedes cambiarlo con 🌐 abajo.",
       "guide.b2": "En la pantalla de inicio toca «🗡 Solo (5 seguidos)» y elige «FÁCIL».\nHaz una foto con «📷 Cámara» o elige una con «🖼 Foto» y aparecerá tu luchador píxel.\nLa cantidad de rojo, verde y azul de la imagen decide «ATAQUE», «DEFENSA» y «VELOCIDAD». Las 4 técnicas y los 2 poderes salen al azar.\nSi no te gusta, toca «↺ Repetir foto». Si te gusta, toca «¡A luchar! ▶».",
-      "guide.b3": "En tu turno, toca una de tus 4 técnicas. Cada botón muestra también lo que hace la técnica.\nSi dejas los HP del rival en 0, ganas.\nPara parar, toca «🏳 Rendirse» (cuenta como derrota).\nEn los combates en solitario puedes cambiar el ritmo arriba con «Velocidad de batalla».",
+      "guide.b3": "En tu turno, toca una de tus 4 técnicas. Cada botón muestra también lo que hace la técnica.\nSi dejas los HP del rival en 0, ganas.\nSi tras 99 turnos no hay K.O., gana quien haya hecho más daño en total. Si es el mismo, gana quien hizo daño primero.\nPara parar, toca «🏳 Rendirse» (cuenta como derrota).\nEn los combates en solitario puedes cambiar el ritmo arriba con «Velocidad de batalla».",
       "guide.b4": "En solitario luchas contra 5 enemigos al azar, uno tras otro. Tus HP se recuperan del todo antes de cada combate.\nSi ganas los 5, lo superas: consigues una insignia ★ y se abre la siguiente dificultad (7 en total).\nSi superas las 7, aparece «♾ Batalla Caótica Infinita», que sigue hasta que pierdas.",
       "guide.b5": "«🤝 2 jugadores (1 dispositivo)»: 1P y 2P crean su luchador por turnos («Confirmar 1P ▶» y luego «Empezar batalla ▶») y se turnan en un mismo dispositivo.\n«📱 2 dispositivos (QR)»: los dos crean un luchador y tocan «Siguiente ▶». Enseña tu QR a tu amigo y escanea el suyo con «📷 Escanear QR del amigo».\nCuando los dos terminen de escanear, toca «▶ Empezar batalla». Luchas contra el luchador de tu amigo en tu propio dispositivo (los dispositivos no se conectan entre sí).",
       "guide.b6": "Toca «💾 Guardar este personaje» al crearlo para guardar hasta 20. Recupéralos con «📁 De los guardados» y toca «▶ Usar».\nEn la pantalla de inicio, «🎴 Tus personajes» ofrece «⚔ Elegir y luchar» y «🔥 5 seguidos (guardados)», y además, solo para mirar, «🏆 Torneo de personajes» y «📊 Liga de personajes» (con 2 o más guardados).\nAl mirar, «⏩ Saltar al resultado» te lleva al final. Si lo dejas a medias, puedes continuar luego.",
@@ -2862,8 +2868,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} dégâts",
       "battle.double_action": "{name} : DOUBLE ACTION !",
       "battle.down": "{name} est K.O. !",
-      "battle.judge": "Aucun K.O. après {n} tours. {name} gagne avec la plus grande part de HP restants !",
-      "battle.judge_even": "Aucun K.O. après {n} tours. Il reste la même part de HP aux deux : tirage au sort, {name} gagne !",
+      "battle.judge": "Aucun K.O. après {n} tours. {name} a infligé le plus de dégâts au total et gagne ! ({w} : {l})",
+      "battle.judge_even": "Aucun K.O. après {n} tours. Le total des dégâts est le même ({w}) : {name} en a infligé en premier et gagne !",
+      "battle.judge_none": "Aucun K.O. après {n} tours. Personne n’a infligé de dégâts : tirage au sort, {name} gagne !",
       "battle.first_strike": "{name} frappe en premier !",
       "battle.gave_up": "{name} a abandonné…",
       "battle.healed": "{name} récupère {n} HP !",
@@ -3226,7 +3233,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "Son, langue et ce guide",
       "guide.b1": "Transforme une photo ou une image en combattant pixel de 16×16 et bats-toi avec des techniques.\nLes images sont traitées uniquement sur cet appareil et ne sont envoyées nulle part.\nChoisis la langue en haut avec « Langue / Language ». Tu pourras aussi la changer plus tard avec 🌐 en bas.",
       "guide.b2": "Sur l’écran titre, touche « 🗡 Solo (5 combats) » puis choisis « FACILE ».\nPrends une photo avec « 📷 Caméra » ou choisis-en une avec « 🖼 Photo » : ton combattant pixel apparaît.\nLa quantité de rouge, de vert et de bleu de l’image décide « ATTAQUE », « DÉFENSE » et « VITESSE ». Les 4 techniques et les 2 pouvoirs sont tirés au hasard.\nS’il ne te plaît pas, touche « ↺ Reprendre ». S’il te plaît, touche « Au combat ! ▶ ».",
-      "guide.b3": "À ton tour, touche une de tes 4 techniques. Chaque bouton indique aussi ce que fait la technique.\nFais tomber les HP de l’adversaire à 0 pour gagner.\nPour arrêter, touche « 🏳 Abandon » (cela compte comme une défaite).\nEn combat solo, règle le rythme en haut avec « Vitesse de combat ».",
+      "guide.b3": "À ton tour, touche une de tes 4 techniques. Chaque bouton indique aussi ce que fait la technique.\nFais tomber les HP de l’adversaire à 0 pour gagner.\nS’il n’y a pas de K.O. après 99 tours, le combattant qui a infligé le plus de dégâts au total gagne. Si le total est le même, c’est celui qui en a infligé en premier.\nPour arrêter, touche « 🏳 Abandon » (cela compte comme une défaite).\nEn combat solo, règle le rythme en haut avec « Vitesse de combat ».",
       "guide.b4": "En solo, tu affrontes 5 ennemis au hasard à la suite. Tes HP reviennent au maximum avant chaque combat.\nGagne les 5 pour réussir : tu obtiens un badge ★ et la difficulté suivante s’ouvre (7 en tout).\nSi tu réussis les 7, « ♾ Combat Chaos Infini » apparaît : il continue jusqu’à ta défaite.",
       "guide.b5": "« 🤝 À deux (1 appareil) » : 1P puis 2P créent leur combattant (« Valider 1P ▶ » puis « Lancer le combat ▶ ») et jouent à tour de rôle sur un seul appareil.\n« 📱 2 appareils (QR) » : chacun crée un combattant et touche « Suivant ▶ ». Montre ton QR à ton ami, puis scanne le sien avec « 📷 Scanner le QR de l'ami ».\nQuand vous avez scanné tous les deux, touche « ▶ Lancer le combat ». Tu affrontes le combattant de ton ami sur ton propre appareil (les appareils ne se connectent pas entre eux).",
       "guide.b6": "Touche « 💾 Sauver ce perso » pendant la création pour en garder jusqu’à 20. Rappelle-les avec « 📁 Depuis les sauvés » puis touche « ▶ Utiliser ».\nSur l’écran titre, « 🎴 Tes persos » propose « ⚔ Choisir et combattre » et « 🔥 Série de 5 (sauvés) », ainsi que, à regarder seulement, « 🏆 Tournoi des personnages » et « 📊 Championnat des personnages » (à partir de 2 sauvés).\nEn regardant, « ⏩ Aller au résultat » va jusqu’à la fin. Si tu arrêtes en cours de route, tu pourras reprendre.",
@@ -3265,8 +3272,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} डैमेज",
       "battle.double_action": "{name} का डबल एक्शन!",
       "battle.down": "{name} अब और नहीं लड़ सकता!",
-      "battle.judge": "{n} टर्न में फ़ैसला नहीं हुआ। बचे HP का अनुपात ज़्यादा होने से {name} की जीत!",
-      "battle.judge_even": "{n} टर्न में फ़ैसला नहीं हुआ। दोनों के बचे HP का अनुपात बराबर है, इसलिए पर्ची से {name} की जीत!",
+      "battle.judge": "{n} टर्न में फ़ैसला नहीं हुआ। कुल डैमेज ज़्यादा देने से {name} की जीत! ({w} : {l})",
+      "battle.judge_even": "{n} टर्न में फ़ैसला नहीं हुआ। दोनों का कुल डैमेज बराबर है ({w}), इसलिए पहले डैमेज देने वाले {name} की जीत!",
+      "battle.judge_none": "{n} टर्न में फ़ैसला नहीं हुआ। किसी ने डैमेज नहीं दिया, इसलिए पर्ची से {name} की जीत!",
       "battle.first_strike": "{name} का पहला वार!",
       "battle.gave_up": "{name} ने हार मान ली…",
       "battle.healed": "{name} ने {n} HP वापस पाया!",
@@ -3629,7 +3637,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "आवाज़, भाषा और यह गाइड",
       "guide.b1": "फोटो या तस्वीर को 16×16 पिक्सेल योद्धा बनाकर दांवों से लड़ने वाला खेल।\nतस्वीरें सिर्फ़ इसी फ़ोन में प्रोसेस होती हैं, कहीं भेजी नहीं जातीं।\nऊपर “भाषा / Language” से भाषा चुनो। बाद में नीचे 🌐 से भी बदल सकते हो।",
       "guide.b2": "शुरुआती स्क्रीन पर “🗡 अकेले (5 मुक़ाबले)” दबाओ और “आसान” चुनो।\n“📷 कैमरा” से फोटो लो या “🖼 फोटो” से चुनो, तुम्हारा पिक्सेल योद्धा बन जाएगा।\nतस्वीर में लाल, हरा और नीला कितना है, उससे “हमला”, “बचाव” और “रफ़्तार” तय होते हैं। 4 दांव और 2 शक्तियाँ बेतरतीब मिलती हैं।\nपसंद न आए तो “↺ फिर से लो”। पसंद आए तो “इसी से लड़ो ▶”।",
-      "guide.b3": "अपनी बारी पर अपने 4 दांवों में से एक दबाओ। हर बटन में उस दांव की जानकारी भी लिखी होती है।\nविरोधी का HP 0 कर दो तो तुम जीते।\nरुकना हो तो “🏳 हार मानो” दबाओ (इसे हार गिना जाएगा)।\nअकेले की लड़ाई में ऊपर “युद्ध की गति” से रफ़्तार बदल सकते हो।",
+      "guide.b3": "अपनी बारी पर अपने 4 दांवों में से एक दबाओ। हर बटन में उस दांव की जानकारी भी लिखी होती है।\nविरोधी का HP 0 कर दो तो तुम जीते।\n99 टर्न में फ़ैसला न हो, तो जिसने कुल ज़्यादा डैमेज दिया वह जीतता है। बराबर हो, तो जिसने पहले डैमेज दिया वह जीतता है।\nरुकना हो तो “🏳 हार मानो” दबाओ (इसे हार गिना जाएगा)।\nअकेले की लड़ाई में ऊपर “युद्ध की गति” से रफ़्तार बदल सकते हो।",
       "guide.b4": "अकेले खेलने पर 5 बेतरतीब दुश्मनों से एक के बाद एक लड़ना होता है। हर लड़ाई से पहले HP फिर पूरा हो जाता है।\nपाँचों जीतो तो पार: ★ बैज मिलेगा और अगली कठिनाई खुलेगी (कुल 7)।\nसातों पार करो तो “♾ अनंत धमाल बैटल” आती है, जो हारने तक चलती रहती है।",
       "guide.b5": "“🤝 दो खिलाड़ी (1 फ़ोन)”: 1P और 2P बारी से योद्धा बनाते हैं (“1P पक्का ▶” फिर “बैटल शुरू ▶”) और एक ही फ़ोन पर बारी से लड़ते हैं।\n“📱 2 फ़ोन (QR मुक़ाबला)”: दोनों योद्धा बनाकर “आगे ▶” दबाओ। अपना QR दोस्त को दिखाओ, फिर “📷 दोस्त का QR पढ़ो” से उसका QR पढ़ो।\nदोनों के पढ़ लेने पर “▶ लड़ाई शुरू” दबाओ। तुम अपने ही फ़ोन पर दोस्त के योद्धा से लड़ोगे (फ़ोन आपस में जुड़ते नहीं)।",
       "guide.b6": "बनाते समय “💾 यह कैरेक्टर सेव करो” से 20 तक योद्धा रख सकते हो। “📁 सेव किए में से” से बुलाकर “▶ इस्तेमाल” दबाओ।\nशुरुआती स्क्रीन के “🎴 अपने कैरेक्टर से” में “⚔ चुनो और लड़ो” और “🔥 सेव योद्धा 5 मुक़ाबले” हैं, और सिर्फ़ देखने के लिए “🏆 सेव किरदारों का टूर्नामेंट” और “📊 सेव किरदारों की लीग” (2 या ज़्यादा सेव हों तो)।\nदेखते समय “⏩ नतीजे तक आगे बढ़ें” से जल्दी नतीजा दिखता है। बीच में रोकें तो बाद में वहीं से जारी रख सकते हैं।",
@@ -3668,8 +3676,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} damage",
       "battle.double_action": "{name} AKSI GANDA!",
       "battle.down": "{name} tak bisa bertarung lagi!",
-      "battle.judge": "Belum ada pemenang setelah {n} giliran. {name} menang karena persentase sisa HP-nya lebih besar!",
-      "battle.judge_even": "Belum ada pemenang setelah {n} giliran. Persentase sisa HP sama, jadi diundi: {name} menang!",
+      "battle.judge": "Belum ada pemenang setelah {n} giliran. {name} menang karena total damage-nya lebih besar! ({w} : {l})",
+      "battle.judge_even": "Belum ada pemenang setelah {n} giliran. Total damage sama ({w}), jadi {name} yang lebih dulu memberi damage menang!",
+      "battle.judge_none": "Belum ada pemenang setelah {n} giliran. Tidak ada yang memberi damage, jadi diundi: {name} menang!",
       "battle.first_strike": "{name} menyerang duluan!",
       "battle.gave_up": "{name} menyerah…",
       "battle.healed": "HP {name} pulih {n}!",
@@ -4032,7 +4041,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "Suara, bahasa, dan panduan ini",
       "guide.b1": "Ubah foto atau gambar jadi petarung piksel 16×16, lalu bertarung dengan jurus.\nGambar hanya diproses di perangkat ini dan tidak dikirim ke mana pun.\nPilih bahasa di atas lewat “Bahasa / Language”. Nanti juga bisa diganti dengan 🌐 di bawah.",
       "guide.b2": "Di layar judul, ketuk “🗡 Sendiri (5 beruntun)” lalu pilih “MUDAH”.\nAmbil foto dengan “📷 Kamera” atau pilih dengan “🖼 Foto”, dan petarung pikselmu jadi.\nBanyaknya merah, hijau, dan biru di gambar menentukan “SERANGAN”, “PERTAHANAN”, dan “KECEPATAN”. 4 jurus dan 2 kekuatan didapat secara acak.\nKalau kurang suka, ketuk “↺ Ulangi foto”. Kalau sudah suka, ketuk “Bertarung! ▶”.",
-      "guide.b3": "Saat giliranmu, ketuk salah satu dari 4 jurus. Setiap tombol juga menampilkan penjelasan jurusnya.\nBuat HP lawan jadi 0 untuk menang.\nUntuk berhenti, ketuk “🏳 Menyerah” (dihitung kalah).\nDi pertarungan sendiri, atur kecepatannya di atas lewat “Kecepatan pertarungan”.",
+      "guide.b3": "Saat giliranmu, ketuk salah satu dari 4 jurus. Setiap tombol juga menampilkan penjelasan jurusnya.\nBuat HP lawan jadi 0 untuk menang.\nKalau setelah 99 giliran belum ada pemenang, yang total damage-nya lebih besar menang. Kalau sama, yang lebih dulu memberi damage menang.\nUntuk berhenti, ketuk “🏳 Menyerah” (dihitung kalah).\nDi pertarungan sendiri, atur kecepatannya di atas lewat “Kecepatan pertarungan”.",
       "guide.b4": "Main sendiri berarti melawan 5 musuh acak berturut-turut. HP-mu pulih penuh sebelum tiap pertarungan.\nMenang 5 kali berarti lulus: kamu dapat lencana ★ dan tingkat berikutnya terbuka (total 7).\nKalau ketujuhnya lulus, muncul “♾ Battle Kacau Tanpa Akhir” yang terus berlanjut sampai kamu kalah.",
       "guide.b5": "“🤝 Berdua (1 perangkat)”: 1P lalu 2P membuat petarung (“Konfirmasi 1P ▶” lalu “Mulai Bertarung ▶”) dan bergantian di satu perangkat.\n“📱 2 perangkat (QR)”: kalian berdua membuat petarung dan mengetuk “Lanjut ▶”. Tunjukkan QR-mu ke teman, lalu pindai QR-nya dengan “📷 Pindai QR teman”.\nSetelah keduanya selesai memindai, ketuk “▶ Mulai bertarung”. Kamu melawan petarung temanmu di perangkatmu sendiri (perangkat tidak saling terhubung).",
       "guide.b6": "Ketuk “💾 Simpan karakter ini” saat membuat petarung untuk menyimpan sampai 20. Panggil lagi dengan “📁 Dari tersimpan” lalu ketuk “▶ Pakai”.\nDi layar judul, “🎴 Pakai karaktermu” berisi “⚔ Pilih & bertarung” dan “🔥 5 beruntun (tersimpan)”, juga mode tonton saja “🏆 Turnamen karakter tersimpan” dan “📊 Liga karakter tersimpan” (minimal 2 tersimpan).\nSaat menonton, “⏩ Lompat ke hasil” langsung ke akhir. Kalau berhenti di tengah, nanti bisa dilanjutkan.",
@@ -4071,8 +4080,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} danni",
       "battle.double_action": "{name}: DOPPIA AZIONE!",
       "battle.down": "{name} non può più combattere!",
-      "battle.judge": "Nessun K.O. dopo {n} turni. Vince {name}, con la percentuale di HP rimasti più alta!",
-      "battle.judge_even": "Nessun K.O. dopo {n} turni. Stessa percentuale di HP rimasti: si tira a sorte e vince {name}!",
+      "battle.judge": "Nessun K.O. dopo {n} turni. Vince {name}, che ha inflitto più danni in totale! ({w} : {l})",
+      "battle.judge_even": "Nessun K.O. dopo {n} turni. I danni totali sono uguali ({w}): vince {name}, che ha inflitto danni per primo!",
+      "battle.judge_none": "Nessun K.O. dopo {n} turni. Nessuno ha inflitto danni: si tira a sorte e vince {name}!",
       "battle.first_strike": "{name} colpisce per primo!",
       "battle.gave_up": "{name} si è arreso…",
       "battle.healed": "{name} recupera {n} HP!",
@@ -4435,7 +4445,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "Audio, lingua e questa guida",
       "guide.b1": "Trasforma una foto o un’immagine in un guerriero pixel 16×16 e combatti con le tecniche.\nLe immagini vengono elaborate solo su questo dispositivo e non vengono inviate da nessuna parte.\nScegli la lingua qui sopra con «Lingua / Language». Più tardi puoi cambiarla anche con 🌐 in basso.",
       "guide.b2": "Nella schermata del titolo tocca «🗡 Da solo (5 di fila)» e scegli «FACILE».\nScatta una foto con «📷 Fotocamera» o scegline una con «🖼 Foto»: ecco il tuo guerriero pixel.\nQuanto rosso, verde e blu c’è nell’immagine decide «ATTACCO», «DIFESA» e «VELOCITÀ». Le 4 tecniche e i 2 poteri sono casuali.\nSe non ti piace, tocca «↺ Rifai la foto». Se ti piace, tocca «Combatti! ▶».",
-      "guide.b3": "Al tuo turno tocca una delle tue 4 tecniche. Ogni pulsante mostra anche cosa fa la tecnica.\nPorta a 0 gli HP dell’avversario per vincere.\nPer smettere tocca «🏳 Resa» (conta come sconfitta).\nNelle battaglie da solo puoi cambiare il ritmo in alto con «Velocità di battaglia».",
+      "guide.b3": "Al tuo turno tocca una delle tue 4 tecniche. Ogni pulsante mostra anche cosa fa la tecnica.\nPorta a 0 gli HP dell’avversario per vincere.\nSe dopo 99 turni non c’è un K.O., vince chi ha inflitto più danni in totale. Se sono uguali, vince chi ha inflitto danni per primo.\nPer smettere tocca «🏳 Resa» (conta come sconfitta).\nNelle battaglie da solo puoi cambiare il ritmo in alto con «Velocità di battaglia».",
       "guide.b4": "Da solo affronti 5 nemici casuali uno dopo l’altro. I tuoi HP tornano pieni prima di ogni battaglia.\nVinci tutte e 5 per superare il livello: ottieni una medaglia ★ e si apre la difficoltà successiva (7 in tutto).\nSe le superi tutte e 7, appare «♾ Battaglia Caos Infinita», che continua finché non perdi.",
       "guide.b5": "«🤝 In due (1 dispositivo)»: 1P e poi 2P creano il proprio guerriero («Conferma 1P ▶» e poi «Inizia battaglia ▶») e fanno a turno sullo stesso dispositivo.\n«📱 2 dispositivi (QR)»: entrambi create un guerriero e toccate «Avanti ▶». Mostra il tuo QR all’amico, poi scansiona il suo con «📷 Scansiona il QR dell'amico».\nQuando avete scansionato entrambi, tocca «▶ Inizia la battaglia». Combatti contro il guerriero del tuo amico sul tuo dispositivo (i dispositivi non si collegano tra loro).",
       "guide.b6": "Tocca «💾 Salva questo personaggio» durante la creazione per tenerne fino a 20. Richiamali con «📁 Dai salvati» e tocca «▶ Usa».\nNella schermata del titolo, «🎴 I tuoi personaggi» offre «⚔ Scegli e combatti» e «🔥 5 di fila (salvati)», più, solo da guardare, «🏆 Torneo dei personaggi» e «📊 Girone dei personaggi» (con almeno 2 salvati).\nMentre guardi, «⏩ Vai al risultato» salta alla fine. Se ti fermi a metà, potrai continuare dopo.",
@@ -4474,8 +4484,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} 데미지",
       "battle.double_action": "{name}, 2회 행동 발동!",
       "battle.down": "{name}은(는) 더 이상 싸울 수 없다!",
-      "battle.judge": "{n}턴이 지나도 승부가 나지 않았어. 남은 HP 비율이 더 높은 {name}의 승리!",
-      "battle.judge_even": "{n}턴이 지나도 승부가 나지 않았어. 남은 HP 비율이 같아서 제비뽑기로 {name}의 승리!",
+      "battle.judge": "{n}턴이 지나도 승부가 나지 않았어. 준 데미지 합계가 더 많은 {name}의 승리! ({w} : {l})",
+      "battle.judge_even": "{n}턴이 지나도 승부가 나지 않았어. 준 데미지 합계가 같아서({w}) 먼저 데미지를 준 {name}의 승리!",
+      "battle.judge_none": "{n}턴이 지나도 승부가 나지 않았어. 둘 다 데미지를 주지 못해서 제비뽑기로 {name}의 승리!",
       "battle.first_strike": "{name}의 선제공격!",
       "battle.gave_up": "{name}은(는) 항복했다…",
       "battle.healed": "{name}의 HP가 {n} 회복!",
@@ -4838,7 +4849,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "소리·언어·이 안내",
       "guide.b1": "사진이나 이미지를 16×16 도트 전사로 바꿔서 기술로 싸우는 게임이야.\n이미지는 이 기기 안에서만 계산하고 어디에도 보내지 않아.\n언어는 위의 “언어 / Language”에서 고를 수 있어. 나중에 아래 🌐로도 바꿀 수 있어.",
       "guide.b2": "타이틀에서 “🗡 혼자서(5연전)”을 누르고 “쉬움”을 골라.\n“📷 카메라”로 사진을 찍거나 “🖼 사진”으로 고르면 도트 전사가 완성돼.\n이미지에 빨강·초록·파랑이 얼마나 있는지로 “공격” “방어” “속도”가 정해져. 기술 4개와 능력 2개는 랜덤이야.\n마음에 안 들면 “↺ 다시 찍기”. 마음에 들면 “이걸로 싸운다 ▶”.",
-      "guide.b3": "내 차례가 되면 기술 4개 중 하나를 눌러. 버튼 안에 기술 설명도 나와.\n상대의 HP를 0으로 만들면 이겨.\n그만두고 싶으면 “🏳 항복”을 눌러(지는 걸로 처리돼).\n혼자서 하는 배틀에서는 위의 “배틀 속도”로 빠르기를 바꿀 수 있어.",
+      "guide.b3": "내 차례가 되면 기술 4개 중 하나를 눌러. 버튼 안에 기술 설명도 나와.\n상대의 HP를 0으로 만들면 이겨.\n99턴이 지나도 승부가 나지 않으면, 준 데미지 합계가 더 많은 쪽이 이겨. 같으면 먼저 데미지를 준 쪽이 이겨.\n그만두고 싶으면 “🏳 항복”을 눌러(지는 걸로 처리돼).\n혼자서 하는 배틀에서는 위의 “배틀 속도”로 빠르기를 바꿀 수 있어.",
       "guide.b4": "혼자서 하면 랜덤한 적 5명과 연달아 싸워. HP는 배틀마다 다시 가득 차.\n5번 다 이기면 클리어! ★ 배지를 받고 다음 난이도가 열려(모두 7개).\n7개를 다 클리어하면 “♾ 무한 엉망진창 배틀”이 나타나. 질 때까지 계속되는 도전 모드야.",
       "guide.b5": "“🤝 둘이서(한 대로)”는 1P와 2P가 차례로 캐릭터를 만들고(“1P 확정 ▶” 다음 “대전 스타트 ▶”) 한 대를 번갈아 쓰며 싸워.\n“📱 두 대로(QR 대전)”는 둘 다 캐릭터를 만들고 “다음 ▶”을 눌러. 내 QR을 친구에게 보여 주고, “📷 상대의 QR 읽기”로 친구의 QR을 찍어.\n둘 다 읽었으면 “▶ 배틀 스타트”. 내 기기에서 친구의 캐릭터와 싸워(기기끼리 통신은 안 해).",
       "guide.b6": "만들 때 “💾 이 캐릭터 저장”으로 20명까지 남길 수 있어. “📁 저장한 캐릭터에서”로 불러와서 “▶ 사용”.\n타이틀의 “🎴 내 캐릭터로”에서는 “⚔ 골라서 대전”, “🔥 저장 캐릭터 5연전”, 그리고 보기만 하는 “🏆 저장 캐릭터 토너먼트”와 “📊 저장 캐릭터 리그전”(2명 이상)을 할 수 있어.\n관전 중에 “⏩ 결과까지 넘기기”를 누르면 바로 결과를 볼 수 있어. 중간에 그만둬도 이어서 할 수 있어.",
@@ -4877,8 +4888,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} de dano",
       "battle.double_action": "{name}: AÇÃO DUPLA!",
       "battle.down": "{name} não pode mais lutar!",
-      "battle.judge": "Sem nocaute após {n} turnos. {name} vence por ter a maior porcentagem de HP!",
-      "battle.judge_even": "Sem nocaute após {n} turnos. A porcentagem de HP é igual, então houve sorteio: {name} vence!",
+      "battle.judge": "Sem nocaute após {n} turnos. {name} vence por ter causado mais dano no total! ({w} : {l})",
+      "battle.judge_even": "Sem nocaute após {n} turnos. O dano total foi igual ({w}), então vence {name}, que causou dano primeiro!",
+      "battle.judge_none": "Sem nocaute após {n} turnos. Ninguém causou dano, então houve sorteio: {name} vence!",
       "battle.first_strike": "{name} ataca primeiro!",
       "battle.gave_up": "{name} desistiu…",
       "battle.healed": "{name} recuperou {n} de HP!",
@@ -5241,7 +5253,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "Som, idioma e este guia",
       "guide.b1": "Transforme uma foto ou imagem em um lutador de pixel 16×16 e batalhe com golpes.\nAs imagens são processadas só neste aparelho e não são enviadas para lugar nenhum.\nEscolha o idioma acima em “Idioma / Language”. Depois também dá para trocar com 🌐 embaixo.",
       "guide.b2": "Na tela de título, toque em “🗡 Sozinho (5 seguidas)” e escolha “FÁCIL”.\nTire uma foto com “📷 Câmera” ou escolha uma com “🖼 Foto”, e seu lutador de pixel aparece.\nA quantidade de vermelho, verde e azul da imagem decide “ATAQUE”, “DEFESA” e “VELOCIDADE”. Os 4 golpes e os 2 poderes são sorteados.\nSe não gostar, toque em “↺ Tirar de novo”. Se gostar, toque em “Lutar! ▶”.",
-      "guide.b3": "Na sua vez, toque em um dos seus 4 golpes. Cada botão também mostra o que o golpe faz.\nDeixe o HP do rival em 0 para vencer.\nPara parar, toque em “🏳 Desistir” (conta como derrota).\nNas batalhas sozinho, mude o ritmo lá em cima com “Velocidade de batalha”.",
+      "guide.b3": "Na sua vez, toque em um dos seus 4 golpes. Cada botão também mostra o que o golpe faz.\nDeixe o HP do rival em 0 para vencer.\nSe não houver nocaute em 99 turnos, vence quem causou mais dano no total. Se for igual, vence quem causou dano primeiro.\nPara parar, toque em “🏳 Desistir” (conta como derrota).\nNas batalhas sozinho, mude o ritmo lá em cima com “Velocidade de batalha”.",
       "guide.b4": "Sozinho, você enfrenta 5 inimigos sorteados, um após o outro. Seu HP volta ao máximo antes de cada batalha.\nVença as 5 para passar: você ganha um emblema ★ e a próxima dificuldade é liberada (7 no total).\nSe passar as 7, aparece “♾ Batalha Caótica Infinita”, que continua até você perder.",
       "guide.b5": "“🤝 2 jogadores (1 aparelho)”: 1P e depois 2P criam seus lutadores (“Confirmar 1P ▶” e depois “Começar batalha ▶”) e revezam no mesmo aparelho.\n“📱 2 aparelhos (QR)”: os dois criam um lutador e tocam em “Avançar ▶”. Mostre seu QR ao amigo e escaneie o dele com “📷 Escanear QR do amigo”.\nQuando os dois tiverem escaneado, toque em “▶ Começar batalha”. Você luta contra o lutador do amigo no seu próprio aparelho (os aparelhos não se conectam entre si).",
       "guide.b6": "Toque em “💾 Salvar este personagem” ao criar para guardar até 20. Chame-os com “📁 Dos salvos” e toque em “▶ Usar”.\nNa tela de título, “🎴 Seus personagens” oferece “⚔ Escolher e lutar” e “🔥 5 seguidas (salvos)”, além de, só para assistir, “🏆 Torneio dos personagens” e “📊 Liga dos personagens” (com 2 ou mais salvos).\nAo assistir, “⏩ Pular para o resultado” leva ao fim. Se parar no meio, dá para continuar depois.",
@@ -5280,8 +5292,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} урона",
       "battle.double_action": "{name}: ДВОЙНОЙ ХОД!",
       "battle.down": "{name} больше не может сражаться!",
-      "battle.judge": "За {n} ходов никто не пал. Побеждает {name}: у этой стороны осталась большая доля HP!",
-      "battle.judge_even": "За {n} ходов никто не пал. Доля HP одинакова, решил жребий: побеждает {name}!",
+      "battle.judge": "За {n} ходов никто не пал. Побеждает {name}: у этой стороны больше общий урон! ({w} : {l})",
+      "battle.judge_even": "За {n} ходов никто не пал. Общий урон одинаков ({w}). Побеждает {name}: эта сторона нанесла урон первой!",
+      "battle.judge_none": "За {n} ходов никто не пал. Никто не нанёс урона, решил жребий: побеждает {name}!",
       "battle.first_strike": "{name} бьёт первым!",
       "battle.gave_up": "{name} сдался…",
       "battle.healed": "{name} восстановил {n} HP!",
@@ -5644,7 +5657,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "Звук, язык и эта подсказка",
       "guide.b1": "Преврати фото или картинку в пиксельного бойца 16×16 и сражайся приёмами.\nКартинки обрабатываются только на этом устройстве и никуда не отправляются.\nЯзык можно выбрать выше в «Язык / Language». Позже его можно сменить кнопкой 🌐 внизу.",
       "guide.b2": "На титульном экране нажми «🗡 Одному (5 подряд)» и выбери «ЛЕГКО».\nСними фото кнопкой «📷 Камера» или выбери картинку кнопкой «🖼 Фото», и появится твой пиксельный боец.\nСколько на картинке красного, зелёного и синего, решает «АТАКА», «ЗАЩИТА» и «СКОРОСТЬ». 4 приёма и 2 способности выпадают случайно.\nЕсли не нравится, нажми «↺ Переснять». Если нравится, нажми «В бой! ▶».",
-      "guide.b3": "В свой ход нажми один из 4 приёмов. На каждой кнопке также написано, что делает приём.\nДоведи HP соперника до 0, чтобы победить.\nЧтобы прекратить, нажми «🏳 Сдаться» (это засчитывается как поражение).\nВ одиночных боях темп меняется вверху, в строке «Скорость боя».",
+      "guide.b3": "В свой ход нажми один из 4 приёмов. На каждой кнопке также написано, что делает приём.\nДоведи HP соперника до 0, чтобы победить.\nЕсли за 99 ходов никто не пал, побеждает тот, кто нанёс больше урона в сумме. Если поровну, побеждает тот, кто нанёс урон первым.\nЧтобы прекратить, нажми «🏳 Сдаться» (это засчитывается как поражение).\nВ одиночных боях темп меняется вверху, в строке «Скорость боя».",
       "guide.b4": "В одиночной игре ты сражаешься с 5 случайными врагами подряд. Перед каждым боем HP восстанавливается полностью.\nПобеди всех 5, чтобы пройти: получишь значок ★, и откроется следующая сложность (всего 7).\nЕсли пройдёшь все 7, появится «♾ Бесконечный хаос-батл»: он идёт, пока ты не проиграешь.",
       "guide.b5": "«🤝 Вдвоём (1 устройство)»: 1P, потом 2P создают бойцов («Готово 1P ▶», затем «Начать бой ▶») и ходят по очереди на одном устройстве.\n«📱 2 устройства (QR)»: оба создают бойца и нажимают «Дальше ▶». Покажи свой QR другу и отсканируй его QR кнопкой «📷 Сканировать QR друга».\nКогда оба отсканировали, нажми «▶ Начать бой». Ты сражаешься с бойцом друга на своём устройстве (устройства не связываются между собой).",
       "guide.b6": "Кнопкой «💾 Сохранить этого бойца» можно хранить до 20 бойцов. Вызови их через «📁 Из сохранённых» и нажми «▶ Взять».\nНа титульном экране в «🎴 Свои бойцы» есть «⚔ Выбрать и в бой» и «🔥 5 подряд (сохранённые)», а также только для просмотра «🏆 Турнир персонажей» и «📊 Круговой турнир персонажей» (от 2 сохранённых).\nВо время просмотра «⏩ Перейти к итогу» сразу покажет результат. Если прервать, потом можно продолжить.",
@@ -5683,8 +5696,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n}伤害",
       "battle.double_action": "{name}发动2次行动！",
       "battle.down": "{name}无法再战斗了！",
-      "battle.judge": "打了{n}回合仍未分胜负。剩余HP比例更高的{name}获胜！",
-      "battle.judge_even": "打了{n}回合仍未分胜负。剩余HP比例相同，抽签决定：{name}获胜！",
+      "battle.judge": "打了{n}回合仍未分胜负。造成总伤害更多的{name}获胜！（{w} : {l}）",
+      "battle.judge_even": "打了{n}回合仍未分胜负。总伤害相同（{w}），先造成伤害的{name}获胜！",
+      "battle.judge_none": "打了{n}回合仍未分胜负。双方都没有造成伤害，抽签决定：{name}获胜！",
       "battle.first_strike": "{name}抢先攻击！",
       "battle.gave_up": "{name}认输了…",
       "battle.healed": "{name}恢复了{n}HP！",
@@ -6047,7 +6061,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.h8": "声音、语言和本说明",
       "guide.b1": "把照片或图片变成16×16的像素战士，用招式来战斗。\n图片只在这台设备里处理，不会发送到任何地方。\n在上方的“语言 / Language”选择语言。之后也可以用下方的 🌐 更改。",
       "guide.b2": "在标题画面点“🗡 单人（5连战）”，再选“简单”。\n用“📷 相机”拍照，或用“🖼 图片”选一张，就会变成像素战士。\n图片里红、绿、蓝的多少决定“攻击”“防御”“速度”。4个招式和2个能力是随机的。\n不满意就点“↺ 重拍”。满意了就点“就用这个战斗 ▶”。",
-      "guide.b3": "轮到你时，从4个招式里点一个。每个按钮上也会显示招式的说明。\n把对手的HP打到0就赢了。\n想停下来就点“🏳 认输”（算作输）。\n单人战斗时，可以在上方的“战斗速度”调整快慢。",
+      "guide.b3": "轮到你时，从4个招式里点一个。每个按钮上也会显示招式的说明。\n把对手的HP打到0就赢了。\n打满99回合仍未分胜负时，造成总伤害更多的一方获胜。相同时，先造成伤害的一方获胜。\n想停下来就点“🏳 认输”（算作输）。\n单人战斗时，可以在上方的“战斗速度”调整快慢。",
       "guide.b4": "单人模式要连续和5个随机敌人战斗。每场战斗前HP都会回满。\n5场全胜就过关：获得★徽章，并解锁下一个难度（共7个）。\n7个难度全部过关后会出现“♾ 无限混乱大乱斗”，一直打到输为止。",
       "guide.b5": "“🤝 双人（1台设备）”：1P和2P依次做战士（“确定1P ▶”然后“开始对战 ▶”），在同一台设备上轮流战斗。\n“📱 2台设备（QR对战）”：两人各做一个战士并点“下一步 ▶”。把自己的QR给朋友看，再用“📷 读取对方的QR”读取朋友的QR。\n两人都读取后点“▶ 开始战斗”。你在自己的设备上和朋友的战士战斗（两台设备之间不通信）。",
       "guide.b6": "做战士时点“💾 保存这个角色”，最多能保存20个。用“📁 从保存的角色”叫出来，再点“▶ 使用”。\n标题画面的“🎴 用自己的角色”里有“⚔ 挑选对战”和“🔥 保存角色5连战”，还有只能观看的“🏆 存档角色锦标赛”和“📊 存档角色循环赛”（需要保存2个以上）。\n观战时按“⏩ 直接看结果”可以直接看到胜负。中途退出后，还能接着看。",
@@ -7745,7 +7759,6 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   // ⑮leech: 相手にダメージを与えたとき、与えたダメージの20%を自分が回復(吸収)。攻撃側のパッシブで判定。
   function lifesteal(dealer, victim, dmg) {
     if (!dealer || dealer === victim || dmg <= 0 || dealer.hp <= 0 || (pcount(dealer, "leech") + pcount(dealer, "regenleech")) <= 0) return;   // ⑮leech または ㉚regenleech 所持で20%吸収
-    if (watchTired()) return;
     var h = Math.floor(dmg * 0.2); if (h < 1) return;
     var b = dealer.hp; dealer.hp = Math.min(dealer.maxHp, dealer.hp + h);
     if (dealer.hp > b) pushLog(t("passive.leech", {name: dealer.label, n: (dealer.hp - b)}));
@@ -7763,7 +7776,11 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   // crit(省略可)は被弾振動の強さの切替にだけ使う。ダメージ0のときは振動しない。
   function applyDamage(target, dmg, crit) {
     if (dmg < 0) dmg = 0;
-    if (dmg > 0) buzzHit(target, !!crit);
+    if (dmg > 0) {
+      buzzHit(target, !!crit);
+      var from = battle.fighters[1 - target.index]; from.dealt += dmg;   // 99ターンの判定用: 相手が与えた合計（反射・カウンター・どくも相手の分。回復されても減らさない）
+      if (battle.firstHit === null) battle.firstHit = from.index;        // 先にダメージを与え始めたほう
+    }
     if (target.hp > 0 && dmg >= target.hp && target.endure > 0) { target.endure--; target.hp = 1; return true; }
     target.hp = Math.max(0, target.hp - dmg);
     return false;
@@ -7781,7 +7798,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   }
 
   function beginBattle(f0, f1, opts) {
-    battle = { fighters: [f0, f1], roundQueue: [], active: null, over: false, busy: true, round: 0, shake: 0, flash: 0, kind: opts.kind };
+    battle = { fighters: [f0, f1], roundQueue: [], active: null, over: false, busy: true, round: 0, shake: 0, flash: 0, kind: opts.kind, firstHit: null };
+    f0.dealt = 0; f1.dealt = 0;
     showScreen("battle");
     var skb = $("skipbtn"); if (skb) { skb.textContent = t("watch.skip"); skb.style.display = (opts.kind === "watch") ? "block" : "none"; }
     if (opts.kind === "solo") { BSPEED = getSoloSpeed(); renderSpeedbar(); watchShowSpeedbar(); }   // ソロバトルは保存済みの倍速を適用してスピードバー表示（self/qr/hotseatは出さず1固定）
@@ -7840,7 +7858,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function startTurn(f) {
     var log = [];
     if (pcount(f, "lucky") > 0) { f.luckyStat = ["atk", "def", "spd"][randInt(0, 2)]; f.luckyAmt = randInt(50, 200); }  // ⑯ 毎ターン、強化ステと量(50〜200)を再抽選
-    if (f.regen > 0 && f.hp > 0 && f.hp < f.maxHp && !watchTired()) {
+    if (f.regen > 0 && f.hp > 0 && f.hp < f.maxHp) {
       var before = f.hp; f.hp = Math.min(f.maxHp, f.hp + f.regen);
       log.push(t("battle.regen", {name: f.label, n: (f.hp - before)}));
     }
@@ -7876,27 +7894,25 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function expireBuff(f, key, label, log) {
     if (f.buffs[key]) { f.buffs[key].turns--; if (f.buffs[key].turns <= 0) { f.buffs[key] = null; log.push(t("battle.buff_expire", {name: f.label, label: label})); } }
   }
-  // 観戦(AIどうし)が終わらない組み合わせの止めどころ: 回復が与えるダメージを上回ると、いつまでも決着しない(2026-12-23)
-  // 100ラウンドを過ぎたら毎ターンの回復と吸収を止め、200ラウンドを過ぎたら残りHPの割合が多いほうの勝ちにする
-  function watchTired() { return battle.kind === "watch" && battle.round > 100; }
-  // 自分で戦うときも かならず終わる: 300ラウンドを過ぎたら 同じように割合で決める（ふつうの試合はここまで来ないので 何も変わらない）
-  var WATCH_JUDGE_ROUND = 200, PLAY_JUDGE_ROUND = 300;
-  function judgeBattle(limit) {
-    var a = battle.fighters[0], b = battle.fighters[1], ra = a.hp / a.maxHp, rb = b.hp / b.maxHp;
-    var aWins = ra === rb ? Math.random() < 0.5 : ra > rb, win = aWins ? a : b;
-    battle.judged = t(ra === rb ? "battle.judge_even" : "battle.judge", {n: limit, name: win.label});   // 画面に出す理由
-    endBattle(win, aWins ? b : a);
+  // 99ターンで決着しないときの判定（2026-12-23 ヒロさんの決定。自分で戦うときも観戦も同じ）:
+  //   与えたダメージの合計が多いほうの勝ち（回復されても合計は減らない）。同じなら、先にダメージを与え始めたほうの勝ち。
+  //   どちらも0のときだけ くじ（これが無いと終わらない）
+  var JUDGE_ROUND = 99;
+  function judgeBattle() {
+    var a = battle.fighters[0], b = battle.fighters[1], none = !a.dealt && !b.dealt, even = a.dealt === b.dealt;
+    var aWins = none ? Math.random() < 0.5 : even ? battle.firstHit === a.index : a.dealt > b.dealt, win = aWins ? a : b, lose = aWins ? b : a;
+    battle.judged = t(none ? "battle.judge_none" : even ? "battle.judge_even" : "battle.judge", {n: JUDGE_ROUND, name: win.label, w: win.dealt, l: lose.dealt});   // 画面に出す理由
+    endBattle(win, lose);
   }
   // 判定で決まった試合は 結果の窓にも理由を書く
   function addJudgeNote() {
     if (!battle || !battle.judged) return;
-    var d = document.createElement("div"); d.textContent = battle.judged; $("resultsub").appendChild(d);
+    var d = document.createElement("div"); d.dir = "auto"; d.textContent = battle.judged; $("resultsub").appendChild(d);
   }
   function nextTurn() {
     if (battle.over) return;
     if (battle.roundQueue.length === 0) {
-      var limit = (battle.kind === "watch") ? WATCH_JUDGE_ROUND : PLAY_JUDGE_ROUND;
-      if (battle.round >= limit) { judgeBattle(limit); return; }
+      if (battle.round >= JUDGE_ROUND) { judgeBattle(); return; }
       battle.roundQueue = computeOrder(); battle.round++;
     }
     var idx = battle.roundQueue.shift(), f = battle.fighters[idx];
