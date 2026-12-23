@@ -7556,6 +7556,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   // ⑮leech: 相手にダメージを与えたとき、与えたダメージの20%を自分が回復(吸収)。攻撃側のパッシブで判定。
   function lifesteal(dealer, victim, dmg) {
     if (!dealer || dealer === victim || dmg <= 0 || dealer.hp <= 0 || (pcount(dealer, "leech") + pcount(dealer, "regenleech")) <= 0) return;   // ⑮leech または ㉚regenleech 所持で20%吸収
+    if (watchTired()) return;
     var h = Math.floor(dmg * 0.2); if (h < 1) return;
     var b = dealer.hp; dealer.hp = Math.min(dealer.maxHp, dealer.hp + h);
     if (dealer.hp > b) pushLog(t("passive.leech", {name: dealer.label, n: (dealer.hp - b)}));
@@ -7649,7 +7650,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function startTurn(f) {
     var log = [];
     if (pcount(f, "lucky") > 0) { f.luckyStat = ["atk", "def", "spd"][randInt(0, 2)]; f.luckyAmt = randInt(50, 200); }  // ⑯ 毎ターン、強化ステと量(50〜200)を再抽選
-    if (f.regen > 0 && f.hp > 0 && f.hp < f.maxHp) {
+    if (f.regen > 0 && f.hp > 0 && f.hp < f.maxHp && !watchTired()) {
       var before = f.hp; f.hp = Math.min(f.maxHp, f.hp + f.regen);
       log.push(t("battle.regen", {name: f.label, n: (f.hp - before)}));
     }
@@ -7685,9 +7686,19 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function expireBuff(f, key, label, log) {
     if (f.buffs[key]) { f.buffs[key].turns--; if (f.buffs[key].turns <= 0) { f.buffs[key] = null; log.push(t("battle.buff_expire", {name: f.label, label: label})); } }
   }
+  // 観戦(AIどうし)が終わらない組み合わせの止めどころ: 回復が与えるダメージを上回ると、いつまでも決着しない(2026-12-23)
+  // 100ラウンドを過ぎたら毎ターンの回復と吸収を止め、200ラウンドを過ぎたら残りHPの割合が多いほうの勝ちにする
+  function watchTired() { return battle.kind === "watch" && battle.round > 100; }
   function nextTurn() {
     if (battle.over) return;
-    if (battle.roundQueue.length === 0) { battle.roundQueue = computeOrder(); battle.round++; }
+    if (battle.roundQueue.length === 0) {
+      if (battle.kind === "watch" && battle.round >= 200) {
+        var wa = battle.fighters[0], wb = battle.fighters[1], ra = wa.hp / wa.maxHp, rb = wb.hp / wb.maxHp;
+        var w0 = ra === rb ? Math.random() < 0.5 : ra > rb;
+        endBattle(w0 ? wa : wb, w0 ? wb : wa); return;
+      }
+      battle.roundQueue = computeOrder(); battle.round++;
+    }
     var idx = battle.roundQueue.shift(), f = battle.fighters[idx];
     if (f.hp <= 0) { nextTurn(); return; }
     battle.active = idx;
