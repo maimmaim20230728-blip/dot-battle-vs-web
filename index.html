@@ -135,12 +135,17 @@
   .savedinfo{flex:1;min-width:0;text-align:left;}
   .savedname{font-size:15px;font-weight:bold;color:#e2ecfb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .savedstat{font-size:12px;color:#9ab;margin-top:2px;}
+  .champbadge{display:inline-block;margin-left:8px;color:#ffd24a;white-space:nowrap;unicode-bidi:isolate;}
+  .champline{color:#ffd24a;font-size:12.5px;line-height:1.7;margin:10px 6px;text-align:center;overflow-wrap:anywhere;}
+  .skipbtn{display:block;width:100%;min-height:44px;margin-top:7px;font-size:14px;padding:9px 8px;}
   .savedbtns{display:flex;gap:6px;flex:none;align-items:center;}
   /* 押しまちがえにくいよう 3つとも高さ48pxにそろえ、🎁 と 🗑 のあいだだけ 6px 足して 12px あける(名前の欄を狭めすぎない) */
   .saveduse{width:auto;background:#1f6feb;font-size:13px;padding:9px 12px;min-height:48px;}
   .savedgift{width:auto;background:#3a2a6e;border-color:#7a5cff;font-size:16px;padding:9px 11px;min-height:48px;min-width:48px;}
   .saveddel{width:auto;background:#5a2230;border-color:#6e2c3e;font-size:16px;padding:9px 11px;min-height:48px;min-width:48px;}
   .savedgift + .saveddel{margin-left:6px;}
+  /* 幅の せまい端末(320)は ボタンを下の段へ: 名前が読めて、🗑 が右に はみ出さない */
+  @media (max-width:359px){ .savedcard{flex-wrap:wrap;} .savedbtns{width:100%;justify-content:flex-end;} }
   #saved-receive{margin-top:12px;background:#3a2a6e;border-color:#7a5cff;}
   #saved-empty{color:#9ab;font-size:13px;line-height:1.7;margin:24px 10px;}
   /* 満杯時の「1体けして ほぞん」バナー */
@@ -260,8 +265,8 @@
 
   /* 観戦モード（トーナメント / そうあたりせん） */
   #screen-watch{padding-top:6px;}
-  #watch-title{text-align:center;font-size:20px;margin:6px 0 6px;color:#ffd24a;}
-  #watch-sub{text-align:center;font-size:12.5px;color:#9fe3ff;min-height:18px;margin:0 6px 10px;line-height:1.5;}
+  #watch-title{text-align:center;font-size:20px;margin:22px 0 6px;color:#ffd24a;}
+  #watch-sub{text-align:center;font-size:12.5px;color:#9fe3ff;min-height:18px;margin:0 6px 10px;line-height:1.5;white-space:pre-line;}
   #watch-board{display:grid;gap:10px;}
   .wround{background:#0d1424;border:2px solid #243a63;border-radius:10px;padding:8px 10px;}
   .wround-name{font-size:13px;font-weight:bold;color:#ffd24a;margin-bottom:6px;letter-spacing:.5px;}
@@ -279,10 +284,10 @@
 
   /* スピードバー（観戦中だけ表示・上部中央のピル列。通常プレイでは絶対に出さない） */
   #speedbar{position:absolute;top:10px;left:0;right:0;z-index:70;justify-content:center;
-    align-items:center;flex-wrap:wrap;gap:4px;padding:0 6px;pointer-events:none;}
-  #speedbar .spdlabel{pointer-events:none;font-size:10px;color:#9fc0ea;margin-right:2px;
+    align-items:center;flex-wrap:nowrap;gap:4px;padding:0 6px;pointer-events:none;}   /* 2段にしない(下の見出しや名前に かぶるため)。入らないときは 言葉のほうを「…」にする */
+  #speedbar .spdlabel{pointer-events:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#9fc0ea;margin-right:2px;
     background:rgba(7,10,18,.82);border-radius:6px;padding:2px 6px;}
-  .spdbtn{pointer-events:auto;width:auto;padding:4px 7px;font-size:12px;line-height:1;
+  .spdbtn{pointer-events:auto;flex:none;width:auto;padding:4px 7px;font-size:12px;line-height:1;
     background:rgba(20,32,58,.92);border:2px solid #3a567f;border-radius:8px;box-shadow:none;color:#cfe0f5;}
   .spdbtn.on{background:#1f6feb;border-color:#5aa0ff;color:#fff;}
   /* 読み上げソフトへの知らせ（画面には出さない） */
@@ -426,6 +431,7 @@
     <canvas id="battlecanvas" class="pixel" width="320" height="210"></canvas>
     <div id="turnlabel"></div>
     <div id="battlelog"></div>
+    <button id="skipbtn" class="skipbtn" type="button" style="display:none"></button>
     <div id="commands"></div>
     <div id="battlepassives" class="bpassives"></div>
     <button id="surrenderbtn" class="surrender"></button>
@@ -810,6 +816,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.poisoned": "{name}は どくに なった！",
       "battle.poison_x2": "（2じゅう）",
       "battle.down": "{name}は たたかえなくなった！",
+      "battle.judge": "{n}ターンで けっちゃくが つかなかった。のこりHPの わりあいが おおい {name}の かち！",
+      "battle.judge_even": "{n}ターンで けっちゃくが つかなかった。のこりHPの わりあいが おなじなので、くじで {name}の かち！",
       "battle.barrier_raise": "{name}は 反射バリアを はった！",
       "battle.barrier_x2": "（2まい）",
       "battle.healed": "{name}は HPが {n} かいふく！",
@@ -847,6 +855,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "solo.speed": "バトルスピード",
       "watch.quit": "かんせんを やめる",
       "watch.quit_confirm": "かんせんを やめて もどる？",
+      "watch.skip": "⏩ けっかまで すすめる",
+      "watch.champ_count": "ゆうしょう {n}かい",
+      "watch.champ_head": "これまでの ゆうしょう",
+      "watch.resume": "つづきから",
+      "watch.resume_desc": "おわった しあい: {n}（とちゅうの しあいは はじめから）",
+      "watch.restart": "はじめから",
+      "watch.restart_desc": "くみあわせを あたらしくして はじめる",
       "watch.standings": "じゅんい",
       "watch.wins": "{n}しょう",
       "watch.rank": "{n}い",
@@ -869,7 +884,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "じぶんの ばんに なったら、4つの とくぎから 1つを おそう。ボタンの 中に、とくぎの せつめいも 出ているよ。\nあいての HPを 0に したら かち。\nやめたい ときは「🏳 こうさん」（まけに なる）。\nひとりで たたかう ときは、上の「バトルスピード」で はやさを かえられる。",
       "guide.b4": "ひとりで あそぶと、ランダムな てきと 5かい つづけて たたかう。HPは 1せんごとに もとに もどるよ。\n5れんしょうで クリア。★の バッジが もらえて、つぎの むずかしさが ひらく（ぜんぶで 7つ）。\n7つ ぜんぶ クリアすると「♾ 無限ハチャメチャバトル」が あらわれる。まけるまで つづく やりこみモードだよ。",
       "guide.b5": "「🤝 ふたりで（1だい）」は、1Pと 2Pが じゅんばんに キャラを つくって（「1P かくてい ▶」→「たいせん スタート ▶」）、1だいを かわりばんこに つかって たたかう。\n「📱 2だいで（QRたいせん）」は、2人とも キャラを つくって「つぎへ ▶」。出てきた QRを あいてに みせて、「📷 あいての QRを よみとる」で あいての QRを うつそう。\n2人とも よみとれたら「▶ たたかう スタート」。じぶんの たんまつで あいての キャラと たたかうよ（たんまつどうしの つうしんは しない）。",
-      "guide.b6": "キャラづくりの「💾 このキャラを ほぞん」で 20たいまで のこせる。「📁 ほぞんした キャラから」で よびだして「▶ つかう」。\nタイトルの「🎴 じぶんの キャラで」では、「⚔ えらんで たいせん」「🔥 ほぞんキャラ ５れんせん」と、みるだけの「🏆 ほぞんキャラ トーナメント」「📊 ほぞんキャラ そうあたりせん」（2たい いじょう）が あそべるよ。",
+      "guide.b6": "キャラづくりの「💾 このキャラを ほぞん」で 20たいまで のこせる。「📁 ほぞんした キャラから」で よびだして「▶ つかう」。\nタイトルの「🎴 じぶんの キャラで」では、「⚔ えらんで たいせん」「🔥 ほぞんキャラ ５れんせん」と、みるだけの「🏆 ほぞんキャラ トーナメント」「📊 ほぞんキャラ そうあたりせん」（2たい いじょう）が あそべるよ。\nかんせんは「⏩ けっかまで すすめる」で 早く見られる。とちゅうで やめても つづきから できるよ。",
       "guide.b7": "キャラ・バッジ・せっていは この たんまつの 中だけに のこり、どこにも おくられないよ。\nたんまつを かえるときは、⚙ の「バックアップ」で 出る コードを「コピー」して、あたらしい たんまつの ⚙ の「ふっかつ」に はりつけて「ふっかつ する」。\nキャラ 1たいだけ ともだちに わたすなら、ほぞん いちらんの 🎁。もらう ときは「🎁 せんしを もらう（コードから）」に はりつけて「ついか する」。",
       "guide.b8": "下の ⚙ の「せってい」で、「おと」の おおきさ（いちばん ひだりで「ミュート」）と、「エフェクト」「しんどう」の「オン」「オフ」を かえられるよ。\nことばは 下の 🌐 で えらべる。\nこの あそびかたは「せってい」の「あそびかた」の「もういちど みる」で、いつでも 見なおせるよ。"
     },
@@ -1131,6 +1146,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.poisoned": "{name} is poisoned!",
       "battle.poison_x2": " x2",
       "battle.down": "{name} is down!",
+      "battle.judge": "No knockout after {n} turns. {name} has the larger share of HP left and wins!",
+      "battle.judge_even": "No knockout after {n} turns. Both have the same share of HP left, so lots were drawn: {name} wins!",
       "battle.barrier_raise": "{name} raised a reflect barrier!",
       "battle.barrier_x2": " x2",
       "battle.healed": "{name} healed {n} HP!",
@@ -1168,6 +1185,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "solo.speed": "Battle Speed",
       "watch.quit": "Stop watching",
       "watch.quit_confirm": "Stop watching and go back?",
+      "watch.skip": "⏩ Skip to result",
+      "watch.champ_count": "Tournament wins: {n}",
+      "watch.champ_head": "Past champions",
+      "watch.resume": "Continue",
+      "watch.resume_desc": "Matches finished: {n} (an unfinished match restarts)",
+      "watch.restart": "Start over",
+      "watch.restart_desc": "Begin again with a new draw",
       "watch.standings": "Standings",
       "watch.wins": "{n} W",
       "watch.rank": "#{n}",
@@ -1190,7 +1214,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "On your turn, tap one of your 4 skills. Each button also shows what the skill does.\nBring your rival’s HP to 0 to win.\nTo stop, tap “🏳 Give Up” (it counts as a loss).\nIn solo battles, change the pace with “Battle Speed” at the top.",
       "guide.b4": "In solo play you fight 5 random enemies in a row. Your HP is full again before each battle.\nWin all 5 to clear: you get a ★ badge and the next difficulty opens (7 in all).\nClear all 7 and “♾ Endless Chaos Battle” appears. It goes on until you lose.",
       "guide.b5": "“🤝 2 Players (1 device)”: 1P and 2P make fighters in turn (“Confirm 1P ▶”, then “Start Battle ▶”) and take turns on one device.\n“📱 2 Devices (QR)”: you both make a fighter and tap “Next ▶”. Show your QR to your friend, then scan theirs with “📷 Scan friend's QR”.\nWhen you have both scanned, tap “▶ Start Battle”. You battle your friend’s fighter on your own device (the devices don’t connect to each other).",
-      "guide.b6": "Tap “💾 Save this character” while making a fighter to keep up to 20. Call them up with “📁 Saved characters” and tap “▶ Use”.\n“🎴 Your characters” on the title screen has “⚔ Pick & Battle” and “🔥 Saved 5-in-a-row”, plus the watch-only “🏆 Saved-Char Tournament” and “📊 Saved-Char Round Robin” (2 or more saved).",
+      "guide.b6": "Tap “💾 Save this character” while making a fighter to keep up to 20. Call them up with “📁 Saved characters” and tap “▶ Use”.\n“🎴 Your characters” on the title screen has “⚔ Pick & Battle” and “🔥 Saved 5-in-a-row”, plus the watch-only “🏆 Saved-Char Tournament” and “📊 Saved-Char Round Robin” (2 or more saved).\nWhile watching, “⏩ Skip to result” jumps ahead. If you stop partway, you can continue later.",
       "guide.b7": "Fighters, badges and settings stay only on this device and are never sent anywhere.\nTo move to another device, tap “Backup” under ⚙ and “Copy” the code. On the new device, paste it into “Restore” under ⚙ and tap “Restore”.\nTo give one fighter to a friend, tap 🎁 in the saved list. Your friend pastes the code into “🎁 Receive a fighter (from a code)” and taps “Add”.",
       "guide.b8": "In “Settings” (⚙ at the bottom), set the “Sound” volume (far left is “Mute”) and switch “Effects” and “Vibration” “ON” or “OFF”.\nChoose the language with 🌐 at the bottom.\nYou can see this guide again at any time: “Settings”, then “How to play”, then “Show again”."
     },
@@ -1226,6 +1250,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} ضرر",
       "battle.double_action": "{name} يتحرك مرتين!",
       "battle.down": "{name} لم يعد قادرًا على القتال!",
+      "battle.judge": "لم تُحسم المعركة بعد {n} جولة. الفوز لـ{name} لأن نسبة HP المتبقية لديه أكبر!",
+      "battle.judge_even": "لم تُحسم المعركة بعد {n} جولة. نسبة HP المتبقية متساوية، فأُجريت القرعة وفاز {name}!",
       "battle.first_strike": "{name} يهجم أولًا!",
       "battle.gave_up": "{name} استسلم…",
       "battle.healed": "{name} استعاد {n} من HP!",
@@ -1476,6 +1502,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "مباراة فاصلة للتعادل",
       "watch.quit": "إنهاء المشاهدة",
       "watch.quit_confirm": "هل تريد إنهاء المشاهدة والعودة؟",
+      "watch.skip": "⏩ التقدّم إلى النتيجة",
+      "watch.champ_count": "مرات الفوز بالبطولة: {n}",
+      "watch.champ_head": "أبطال سابقون",
+      "watch.resume": "متابعة",
+      "watch.resume_desc": "المباريات المنتهية: {n} (المباراة غير المكتملة تبدأ من أولها)",
+      "watch.restart": "البدء من جديد",
+      "watch.restart_desc": "ابدأ بقرعة جديدة",
       "watch.rank": "المركز {n}",
       "watch.rematch": "مرة أخرى",
       "watch.round_final": "النهائي",
@@ -1584,7 +1617,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "في دورك اضغط مهارة من مهاراتك الأربع. ويظهر شرح كل مهارة داخل زرها.\nأوصل نقاط HP لخصمك إلى 0 لتفوز.\nللتوقف اضغط «🏳 استسلام» (وتُحسب خسارة).\nفي معارك اللاعب الواحد غيّر السرعة من «سرعة المعركة» في الأعلى.",
       "guide.b4": "في اللعب الفردي تقاتل 5 أعداء عشوائيين على التوالي، وتعود HP كاملة قبل كل معركة.\nاربح الخمس لتجتاز المستوى: تحصل على شارة ★ ويُفتح مستوى الصعوبة التالي (7 مستويات).\nإذا اجتزت المستويات السبعة تظهر «♾ معركة الفوضى اللانهائية»، وتستمر حتى تخسر.",
       "guide.b5": "«🤝 لاعبان (جهاز واحد)»: يصنع 1P ثم 2P مقاتليهما («تأكيد 1P ▶» ثم «ابدأ المعركة ▶») ويتناوبان على جهاز واحد.\n«📱 جهازان (QR)»: يصنع كل منكما مقاتلًا ويضغط «التالي ▶». اعرض رمز QR الخاص بك على صديقك، ثم امسح رمزه بـ«📷 امسح QR صديقك».\nبعد أن يمسح كلاكما الرمز اضغط «▶ ابدأ القتال». تقاتل مقاتل صديقك على جهازك أنت (لا يتصل الجهازان ببعضهما).",
-      "guide.b6": "اضغط «💾 حفظ هذا المقاتل» أثناء الصنع لتحفظ حتى 20 مقاتلًا. استدعهم بـ«📁 من المحفوظين» ثم اضغط «▶ استخدام».\nفي شاشة البداية يقدّم «🎴 بشخصياتك أنت» خيارَي «⚔ اختر وقاتل» و«🔥 5 معارك بالمحفوظين»، ومعهما للمشاهدة فقط «🏆 بطولة الشخصيات المحفوظة» و«📊 دوري الشخصيات المحفوظة» (مع مقاتلَين محفوظَين أو أكثر).",
+      "guide.b6": "اضغط «💾 حفظ هذا المقاتل» أثناء الصنع لتحفظ حتى 20 مقاتلًا. استدعهم بـ«📁 من المحفوظين» ثم اضغط «▶ استخدام».\nفي شاشة البداية يقدّم «🎴 بشخصياتك أنت» خيارَي «⚔ اختر وقاتل» و«🔥 5 معارك بالمحفوظين»، ومعهما للمشاهدة فقط «🏆 بطولة الشخصيات المحفوظة» و«📊 دوري الشخصيات المحفوظة» (مع مقاتلَين محفوظَين أو أكثر).\nأثناء المشاهدة، ينقلك «⏩ التقدّم إلى النتيجة» إلى النتيجة. وإذا توقفت في المنتصف يمكنك المتابعة لاحقًا.",
       "guide.b7": "المقاتلون والشارات والإعدادات تبقى في هذا الجهاز فقط ولا تُرسَل إلى أي مكان.\nللانتقال إلى جهاز آخر: من ⚙ اضغط «نسخ احتياطي» ثم «نسخ» لنسخ الرمز. وفي الجهاز الجديد الصقه في «استعادة» من ⚙ ثم اضغط «استعادة».\nلإهداء مقاتل واحد لصديق اضغط 🎁 في قائمة المحفوظين. ويلصق صديقك الرمز في «🎁 استقبال مقاتل (برمز)» ثم يضغط «إضافة».",
       "guide.b8": "من «الإعدادات» (⚙ في الأسفل) اضبط مستوى «الصوت» (أقصى اليسار «كتم»)، واجعل «المؤثرات» و«الاهتزاز» على «تشغيل» أو «إيقاف».\nاختر اللغة من 🌐 في الأسفل.\nيمكنك رؤية هذا الدليل مجددًا في أي وقت: «الإعدادات» ثم «طريقة اللعب» ثم «عرض مرة أخرى»."
     },
@@ -1620,6 +1653,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} ড্যামেজ",
       "battle.double_action": "{name}-এর ডাবল অ্যাকশন!",
       "battle.down": "{name} আর লড়তে পারবে না!",
+      "battle.judge": "{n} টার্নেও ফয়সালা হয়নি। বাকি HP-র অনুপাত বেশি বলে {name} জিতল!",
+      "battle.judge_even": "{n} টার্নেও ফয়সালা হয়নি। বাকি HP-র অনুপাত সমান, তাই লটারিতে {name} জিতল!",
       "battle.first_strike": "{name} আগে আঘাত হানল!",
       "battle.gave_up": "{name} হার মানল…",
       "battle.healed": "{name} {n} HP ফিরে পেল!",
@@ -1870,6 +1905,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "সমান জয়ে প্লে-অফ",
       "watch.quit": "দেখা শেষ করা",
       "watch.quit_confirm": "দেখা শেষ করে ফিরে যাবে?",
+      "watch.skip": "⏩ ফলাফলে এগিয়ে যান",
+      "watch.champ_count": "চ্যাম্পিয়ন {n} বার",
+      "watch.champ_head": "আগের চ্যাম্পিয়ন",
+      "watch.resume": "যেখানে ছিল সেখান থেকে",
+      "watch.resume_desc": "শেষ হওয়া ম্যাচ: {n} (অসমাপ্ত ম্যাচ শুরু থেকে)",
+      "watch.restart": "নতুন করে শুরু",
+      "watch.restart_desc": "নতুন জুটি বেঁধে শুরু করুন",
       "watch.rank": "{n} নম্বর স্থান",
       "watch.rematch": "আবার",
       "watch.round_final": "ফাইনাল",
@@ -1978,7 +2020,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "তোমার পালা এলে 4টি কৌশলের একটি চাপো। প্রতিটি বোতামের ভেতরেই কৌশলের ব্যাখ্যা লেখা থাকে।\nপ্রতিপক্ষের HP 0 করলে তুমি জিতবে।\nথামতে চাইলে “🏳 হার মানি” চাপো (হার হিসেবে ধরা হবে)।\nএকা লড়াইয়ের সময় ওপরের “যুদ্ধের গতি” দিয়ে গতি বদলাতে পারো।",
       "guide.b4": "একা খেললে পরপর 5 জন এলোমেলো শত্রুর সাথে লড়তে হয়। প্রতিটি লড়াইয়ের আগে HP আবার পুরো হয়ে যায়।\n5টিই জিতলে পার: ★ ব্যাজ পাবে আর পরের কঠিনতা খুলবে (মোট 7টি)।\n7টিই পার হলে “♾ অন্তহীন হুলুস্থুল ব্যাটল” আসে, হারা পর্যন্ত চলতেই থাকে।",
       "guide.b5": "“🤝 দুজনে (1টি ফোনে)”: 1P আর 2P পালা করে যোদ্ধা বানায় (“1P চূড়ান্ত ▶”, তারপর “লড়াই শুরু ▶”), তারপর একটি ফোনে পালা করে লড়ে।\n“📱 2টি ফোনে (QR লড়াই)”: দুজনেই যোদ্ধা বানিয়ে “পরবর্তী ▶” চাপো। নিজের QR বন্ধুকে দেখাও, আর “📷 বন্ধুর QR পড়ো” দিয়ে বন্ধুরটা পড়ো।\nদুজনেরই পড়া হলে “▶ লড়াই শুরু” চাপো। নিজের ফোনেই বন্ধুর যোদ্ধার সাথে লড়বে (ফোন দুটো একে অপরের সাথে যোগাযোগ করে না)।",
-      "guide.b6": "বানানোর সময় “💾 এই যোদ্ধাকে সেভ করো” চাপলে 20 জন পর্যন্ত রাখা যায়। “📁 সেভ করা থেকে” দিয়ে ডেকে “▶ ব্যবহার” চাপো।\nশুরুর পর্দার “🎴 নিজের যোদ্ধা দিয়ে”-তে আছে “⚔ বেছে নিয়ে লড়ো” আর “🔥 সেভ যোদ্ধা 5 লড়াই”, আর শুধু দেখার জন্য “🏆 সেভ করা চরিত্রদের টুর্নামেন্ট” ও “📊 সেভ করা চরিত্রদের লিগ” (2 জন বা বেশি সেভ থাকলে)।",
+      "guide.b6": "বানানোর সময় “💾 এই যোদ্ধাকে সেভ করো” চাপলে 20 জন পর্যন্ত রাখা যায়। “📁 সেভ করা থেকে” দিয়ে ডেকে “▶ ব্যবহার” চাপো।\nশুরুর পর্দার “🎴 নিজের যোদ্ধা দিয়ে”-তে আছে “⚔ বেছে নিয়ে লড়ো” আর “🔥 সেভ যোদ্ধা 5 লড়াই”, আর শুধু দেখার জন্য “🏆 সেভ করা চরিত্রদের টুর্নামেন্ট” ও “📊 সেভ করা চরিত্রদের লিগ” (2 জন বা বেশি সেভ থাকলে)।\nদেখার সময় “⏩ ফলাফলে এগিয়ে যান” দিয়ে দ্রুত ফল দেখা যায়। মাঝখানে থামলেও পরে সেখান থেকে চালানো যায়।",
       "guide.b7": "যোদ্ধা, ব্যাজ আর সেটিংস শুধু এই ফোনে থাকে, কোথাও পাঠানো হয় না।\nঅন্য ফোনে নিতে ⚙-এর “ব্যাকআপ” চেপে কোডটা “কপি” করো। নতুন ফোনে ⚙-এর “ফিরিয়ে আনো”-তে কোডটা বসিয়ে আবার “ফিরিয়ে আনো” চাপো।\nএকজন যোদ্ধা বন্ধুকে দিতে সেভের তালিকায় 🎁 চাপো। বন্ধু কোডটা “🎁 যোদ্ধা নাও (কোড দিয়ে)”-তে বসিয়ে “যোগ করো” চাপবে।",
       "guide.b8": "“সেটিংস” (নিচের ⚙)-এ “শব্দ”-এর মাত্রা ঠিক করো (একদম বাঁয়ে “মিউট”), আর “এফেক্ট” ও “কম্পন” “চালু” বা “বন্ধ” করো।\nভাষা বাছো নিচের 🌐 দিয়ে।\nএই নির্দেশিকা যেকোনো সময় আবার দেখা যায়: “সেটিংস”, তারপর “কীভাবে খেলবে”, তারপর “আবার দেখো”।"
     },
@@ -2014,6 +2056,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} Schaden",
       "battle.double_action": "{name}: DOPPELAKTION!",
       "battle.down": "{name} kann nicht mehr kämpfen!",
+      "battle.judge": "Nach {n} Runden noch kein K.o. {name} hat anteilig mehr HP übrig und gewinnt!",
+      "battle.judge_even": "Nach {n} Runden noch kein K.o. Beide haben anteilig gleich viele HP, das Los entscheidet: {name} gewinnt!",
       "battle.first_strike": "{name} schlägt zuerst zu!",
       "battle.gave_up": "{name} gab auf…",
       "battle.healed": "{name} heilt {n} HP!",
@@ -2264,6 +2308,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "Stichkampf bei Gleichstand",
       "watch.quit": "Zuschauen beenden",
       "watch.quit_confirm": "Zuschauen beenden und zurückgehen?",
+      "watch.skip": "⏩ Zum Ergebnis springen",
+      "watch.champ_count": "Turniersiege: {n}",
+      "watch.champ_head": "Bisherige Sieger",
+      "watch.resume": "Weitermachen",
+      "watch.resume_desc": "Beendete Kämpfe: {n} (ein offener Kampf beginnt neu)",
+      "watch.restart": "Neu beginnen",
+      "watch.restart_desc": "Mit neuer Auslosung starten",
       "watch.rank": "Platz {n}",
       "watch.rematch": "Nochmal",
       "watch.round_final": "Finale",
@@ -2372,7 +2423,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "Wenn du dran bist, tippe eine deiner 4 Attacken an. Jeder Knopf zeigt auch, was die Attacke macht.\nBringst du die HP des Gegners auf 0, gewinnst du.\nZum Aufhören tippe auf „🏳 Aufgeben“ (das zählt als Niederlage).\nIn Einzelkämpfen stellst du oben bei „Kampftempo“ die Geschwindigkeit ein.",
       "guide.b4": "Allein kämpfst du nacheinander gegen 5 zufällige Gegner. Vor jedem Kampf sind deine HP wieder voll.\nGewinnst du alle 5, hast du es geschafft: Du bekommst ein ★-Abzeichen und die nächste Stufe öffnet sich (insgesamt 7).\nSchaffst du alle 7, erscheint „♾ Endlos-Chaos-Kampf“. Er geht weiter, bis du verlierst.",
       "guide.b5": "„🤝 Zu zweit (1 Gerät)“: 1P und 2P bauen nacheinander einen Kämpfer („1P bestätigen ▶“, dann „Kampf starten ▶“) und wechseln sich an einem Gerät ab.\n„📱 2 Geräte (QR)“: Ihr baut beide einen Kämpfer und tippt auf „Weiter ▶“. Zeig deinen QR-Code, dann scanne den deines Freundes mit „📷 QR des Freundes scannen“.\nHabt ihr beide gescannt, tippe auf „▶ Kampf starten“. Du kämpfst auf deinem eigenen Gerät gegen den Kämpfer deines Freundes (die Geräte verbinden sich nicht miteinander).",
-      "guide.b6": "Mit „💾 Diesen Kämpfer speichern“ behältst du bis zu 20 Kämpfer. Hol sie mit „📁 Aus gespeicherten“ und tippe auf „▶ Nehmen“.\nUnter „🎴 Deine Kämpfer“ auf dem Titelbildschirm gibt es „⚔ Wählen & kämpfen“ und „🔥 5er-Serie (gespeichert)“, dazu zum Zuschauen „🏆 Charakter-Turnier“ und „📊 Rundenturnier der Charaktere“ (ab 2 gespeicherten).",
+      "guide.b6": "Mit „💾 Diesen Kämpfer speichern“ behältst du bis zu 20 Kämpfer. Hol sie mit „📁 Aus gespeicherten“ und tippe auf „▶ Nehmen“.\nUnter „🎴 Deine Kämpfer“ auf dem Titelbildschirm gibt es „⚔ Wählen & kämpfen“ und „🔥 5er-Serie (gespeichert)“, dazu zum Zuschauen „🏆 Charakter-Turnier“ und „📊 Rundenturnier der Charaktere“ (ab 2 gespeicherten).\nBeim Zuschauen springt „⏩ Zum Ergebnis springen“ ans Ende. Wenn du mittendrin aufhörst, kannst du später weitermachen.",
       "guide.b7": "Kämpfer, Abzeichen und Einstellungen bleiben nur auf diesem Gerät und werden nirgendwohin gesendet.\nFür ein neues Gerät tippe unter ⚙ auf „Backup“ und dann auf „Kopieren“. Auf dem neuen Gerät fügst du den Code unter ⚙ bei „Wiederherstellen“ ein und tippst auf „Wiederherstellen“.\nUm einem Freund einen Kämpfer zu schenken, tippe in der Speicherliste auf 🎁. Dein Freund fügt den Code bei „🎁 Kämpfer erhalten (per Code)“ ein und tippt auf „Hinzufügen“.",
       "guide.b8": "In den „Einstellungen“ (⚙ unten) stellst du bei „Ton“ die Lautstärke ein (ganz links „Stumm“) und schaltest „Effekte“ und „Vibration“ auf „AN“ oder „AUS“.\nDie Sprache wählst du mit 🌐 unten.\nDiese Anleitung siehst du jederzeit wieder: „Einstellungen“, dann „So wird gespielt“, dann „Nochmal ansehen“."
     },
@@ -2408,6 +2459,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} de daño",
       "battle.double_action": "¡{name}: ACCIÓN DOBLE!",
       "battle.down": "¡{name} ya no puede luchar!",
+      "battle.judge": "Tras {n} turnos no hubo K.O. Gana {name}, que conserva un porcentaje mayor de HP.",
+      "battle.judge_even": "Tras {n} turnos no hubo K.O. A ambos les queda el mismo porcentaje de HP, así que se sortea: ¡gana {name}!",
       "battle.first_strike": "¡{name} golpea primero!",
       "battle.gave_up": "{name} se rindió…",
       "battle.healed": "¡{name} recupera {n} HP!",
@@ -2658,6 +2711,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "Desempate",
       "watch.quit": "Dejar de mirar",
       "watch.quit_confirm": "¿Dejar de mirar y volver?",
+      "watch.skip": "⏩ Saltar al resultado",
+      "watch.champ_count": "Torneos ganados: {n}",
+      "watch.champ_head": "Campeones anteriores",
+      "watch.resume": "Continuar",
+      "watch.resume_desc": "Combates terminados: {n} (el que quedó a medias empieza de nuevo)",
+      "watch.restart": "Empezar de nuevo",
+      "watch.restart_desc": "Comenzar con un sorteo nuevo",
       "watch.rank": "{n}.º",
       "watch.rematch": "Otra vez",
       "watch.round_final": "Final",
@@ -2766,7 +2826,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "En tu turno, toca una de tus 4 técnicas. Cada botón muestra también lo que hace la técnica.\nSi dejas los HP del rival en 0, ganas.\nPara parar, toca «🏳 Rendirse» (cuenta como derrota).\nEn los combates en solitario puedes cambiar el ritmo arriba con «Velocidad de batalla».",
       "guide.b4": "En solitario luchas contra 5 enemigos al azar, uno tras otro. Tus HP se recuperan del todo antes de cada combate.\nSi ganas los 5, lo superas: consigues una insignia ★ y se abre la siguiente dificultad (7 en total).\nSi superas las 7, aparece «♾ Batalla Caótica Infinita», que sigue hasta que pierdas.",
       "guide.b5": "«🤝 2 jugadores (1 dispositivo)»: 1P y 2P crean su luchador por turnos («Confirmar 1P ▶» y luego «Empezar batalla ▶») y se turnan en un mismo dispositivo.\n«📱 2 dispositivos (QR)»: los dos crean un luchador y tocan «Siguiente ▶». Enseña tu QR a tu amigo y escanea el suyo con «📷 Escanear QR del amigo».\nCuando los dos terminen de escanear, toca «▶ Empezar batalla». Luchas contra el luchador de tu amigo en tu propio dispositivo (los dispositivos no se conectan entre sí).",
-      "guide.b6": "Toca «💾 Guardar este personaje» al crearlo para guardar hasta 20. Recupéralos con «📁 De los guardados» y toca «▶ Usar».\nEn la pantalla de inicio, «🎴 Tus personajes» ofrece «⚔ Elegir y luchar» y «🔥 5 seguidos (guardados)», y además, solo para mirar, «🏆 Torneo de personajes» y «📊 Liga de personajes» (con 2 o más guardados).",
+      "guide.b6": "Toca «💾 Guardar este personaje» al crearlo para guardar hasta 20. Recupéralos con «📁 De los guardados» y toca «▶ Usar».\nEn la pantalla de inicio, «🎴 Tus personajes» ofrece «⚔ Elegir y luchar» y «🔥 5 seguidos (guardados)», y además, solo para mirar, «🏆 Torneo de personajes» y «📊 Liga de personajes» (con 2 o más guardados).\nAl mirar, «⏩ Saltar al resultado» te lleva al final. Si lo dejas a medias, puedes continuar luego.",
       "guide.b7": "Luchadores, insignias y ajustes se quedan solo en este dispositivo y no se envían a ningún sitio.\nPara pasar a otro dispositivo, toca «Copia» en ⚙ y luego «Copiar» para copiar el código. En el nuevo dispositivo, pégalo en «Restaurar» de ⚙ y toca «Restaurar».\nPara regalar un luchador a un amigo, toca 🎁 en la lista de guardados. Tu amigo pega el código en «🎁 Recibir un luchador (con código)» y toca «Añadir».",
       "guide.b8": "En «Ajustes» (⚙ abajo) ajusta el volumen de «Sonido» (del todo a la izquierda es «Silencio») y pon «Efectos» y «Vibración» en «SÍ» o «NO».\nElige el idioma con 🌐 abajo.\nPuedes volver a ver esta guía cuando quieras: «Ajustes», luego «Cómo se juega» y luego «Ver otra vez»."
     },
@@ -2802,6 +2862,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} dégâts",
       "battle.double_action": "{name} : DOUBLE ACTION !",
       "battle.down": "{name} est K.O. !",
+      "battle.judge": "Aucun K.O. après {n} tours. {name} gagne avec la plus grande part de HP restants !",
+      "battle.judge_even": "Aucun K.O. après {n} tours. Il reste la même part de HP aux deux : tirage au sort, {name} gagne !",
       "battle.first_strike": "{name} frappe en premier !",
       "battle.gave_up": "{name} a abandonné…",
       "battle.healed": "{name} récupère {n} HP !",
@@ -3052,6 +3114,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "Match de départage",
       "watch.quit": "Arrêter de regarder",
       "watch.quit_confirm": "Arrêter de regarder et revenir ?",
+      "watch.skip": "⏩ Aller au résultat",
+      "watch.champ_count": "Champion {n} fois",
+      "watch.champ_head": "Anciens champions",
+      "watch.resume": "Reprendre",
+      "watch.resume_desc": "Combats terminés : {n} (un combat inachevé recommence)",
+      "watch.restart": "Recommencer",
+      "watch.restart_desc": "Repartir avec un nouveau tirage",
       "watch.rank": "{n}e",
       "watch.rematch": "Encore",
       "watch.round_final": "Finale",
@@ -3160,7 +3229,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "À ton tour, touche une de tes 4 techniques. Chaque bouton indique aussi ce que fait la technique.\nFais tomber les HP de l’adversaire à 0 pour gagner.\nPour arrêter, touche « 🏳 Abandon » (cela compte comme une défaite).\nEn combat solo, règle le rythme en haut avec « Vitesse de combat ».",
       "guide.b4": "En solo, tu affrontes 5 ennemis au hasard à la suite. Tes HP reviennent au maximum avant chaque combat.\nGagne les 5 pour réussir : tu obtiens un badge ★ et la difficulté suivante s’ouvre (7 en tout).\nSi tu réussis les 7, « ♾ Combat Chaos Infini » apparaît : il continue jusqu’à ta défaite.",
       "guide.b5": "« 🤝 À deux (1 appareil) » : 1P puis 2P créent leur combattant (« Valider 1P ▶ » puis « Lancer le combat ▶ ») et jouent à tour de rôle sur un seul appareil.\n« 📱 2 appareils (QR) » : chacun crée un combattant et touche « Suivant ▶ ». Montre ton QR à ton ami, puis scanne le sien avec « 📷 Scanner le QR de l'ami ».\nQuand vous avez scanné tous les deux, touche « ▶ Lancer le combat ». Tu affrontes le combattant de ton ami sur ton propre appareil (les appareils ne se connectent pas entre eux).",
-      "guide.b6": "Touche « 💾 Sauver ce perso » pendant la création pour en garder jusqu’à 20. Rappelle-les avec « 📁 Depuis les sauvés » puis touche « ▶ Utiliser ».\nSur l’écran titre, « 🎴 Tes persos » propose « ⚔ Choisir et combattre » et « 🔥 Série de 5 (sauvés) », ainsi que, à regarder seulement, « 🏆 Tournoi des personnages » et « 📊 Championnat des personnages » (à partir de 2 sauvés).",
+      "guide.b6": "Touche « 💾 Sauver ce perso » pendant la création pour en garder jusqu’à 20. Rappelle-les avec « 📁 Depuis les sauvés » puis touche « ▶ Utiliser ».\nSur l’écran titre, « 🎴 Tes persos » propose « ⚔ Choisir et combattre » et « 🔥 Série de 5 (sauvés) », ainsi que, à regarder seulement, « 🏆 Tournoi des personnages » et « 📊 Championnat des personnages » (à partir de 2 sauvés).\nEn regardant, « ⏩ Aller au résultat » va jusqu’à la fin. Si tu arrêtes en cours de route, tu pourras reprendre.",
       "guide.b7": "Combattants, badges et réglages restent uniquement sur cet appareil et ne sont envoyés nulle part.\nPour changer d’appareil, touche « Sauvegarde » dans ⚙, puis « Copier » pour copier le code. Sur le nouvel appareil, colle-le dans « Restaurer » de ⚙ et touche « Restaurer ».\nPour offrir un combattant à un ami, touche 🎁 dans la liste des sauvés. Ton ami colle le code dans « 🎁 Recevoir un combattant (par code) » et touche « Ajouter ».",
       "guide.b8": "Dans « Réglages » (⚙ en bas), règle le volume du « Son » (tout à gauche : « Muet ») et mets « Effets » et « Vibrations » sur « OUI » ou « NON ».\nChoisis la langue avec 🌐 en bas.\nTu peux revoir ce guide à tout moment : « Réglages », puis « Comment jouer », puis « Revoir »."
     },
@@ -3196,6 +3265,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} डैमेज",
       "battle.double_action": "{name} का डबल एक्शन!",
       "battle.down": "{name} अब और नहीं लड़ सकता!",
+      "battle.judge": "{n} टर्न में फ़ैसला नहीं हुआ। बचे HP का अनुपात ज़्यादा होने से {name} की जीत!",
+      "battle.judge_even": "{n} टर्न में फ़ैसला नहीं हुआ। दोनों के बचे HP का अनुपात बराबर है, इसलिए पर्ची से {name} की जीत!",
       "battle.first_strike": "{name} का पहला वार!",
       "battle.gave_up": "{name} ने हार मान ली…",
       "battle.healed": "{name} ने {n} HP वापस पाया!",
@@ -3446,6 +3517,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "बराबरी का फ़ैसला-मैच",
       "watch.quit": "देखना बंद करें",
       "watch.quit_confirm": "देखना बंद करके वापस जाएँ?",
+      "watch.skip": "⏩ नतीजे तक आगे बढ़ें",
+      "watch.champ_count": "{n} बार चैंपियन",
+      "watch.champ_head": "पिछले चैंपियन",
+      "watch.resume": "वहीं से जारी रखें",
+      "watch.resume_desc": "पूरे हुए मुक़ाबले: {n} (अधूरा मुक़ाबला शुरू से होगा)",
+      "watch.restart": "शुरू से करें",
+      "watch.restart_desc": "नई जोड़ियों से शुरू करें",
       "watch.rank": "{n}वाँ स्थान",
       "watch.rematch": "एक बार फिर",
       "watch.round_final": "फ़ाइनल",
@@ -3554,7 +3632,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "अपनी बारी पर अपने 4 दांवों में से एक दबाओ। हर बटन में उस दांव की जानकारी भी लिखी होती है।\nविरोधी का HP 0 कर दो तो तुम जीते।\nरुकना हो तो “🏳 हार मानो” दबाओ (इसे हार गिना जाएगा)।\nअकेले की लड़ाई में ऊपर “युद्ध की गति” से रफ़्तार बदल सकते हो।",
       "guide.b4": "अकेले खेलने पर 5 बेतरतीब दुश्मनों से एक के बाद एक लड़ना होता है। हर लड़ाई से पहले HP फिर पूरा हो जाता है।\nपाँचों जीतो तो पार: ★ बैज मिलेगा और अगली कठिनाई खुलेगी (कुल 7)।\nसातों पार करो तो “♾ अनंत धमाल बैटल” आती है, जो हारने तक चलती रहती है।",
       "guide.b5": "“🤝 दो खिलाड़ी (1 फ़ोन)”: 1P और 2P बारी से योद्धा बनाते हैं (“1P पक्का ▶” फिर “बैटल शुरू ▶”) और एक ही फ़ोन पर बारी से लड़ते हैं।\n“📱 2 फ़ोन (QR मुक़ाबला)”: दोनों योद्धा बनाकर “आगे ▶” दबाओ। अपना QR दोस्त को दिखाओ, फिर “📷 दोस्त का QR पढ़ो” से उसका QR पढ़ो।\nदोनों के पढ़ लेने पर “▶ लड़ाई शुरू” दबाओ। तुम अपने ही फ़ोन पर दोस्त के योद्धा से लड़ोगे (फ़ोन आपस में जुड़ते नहीं)।",
-      "guide.b6": "बनाते समय “💾 यह कैरेक्टर सेव करो” से 20 तक योद्धा रख सकते हो। “📁 सेव किए में से” से बुलाकर “▶ इस्तेमाल” दबाओ।\nशुरुआती स्क्रीन के “🎴 अपने कैरेक्टर से” में “⚔ चुनो और लड़ो” और “🔥 सेव योद्धा 5 मुक़ाबले” हैं, और सिर्फ़ देखने के लिए “🏆 सेव किरदारों का टूर्नामेंट” और “📊 सेव किरदारों की लीग” (2 या ज़्यादा सेव हों तो)।",
+      "guide.b6": "बनाते समय “💾 यह कैरेक्टर सेव करो” से 20 तक योद्धा रख सकते हो। “📁 सेव किए में से” से बुलाकर “▶ इस्तेमाल” दबाओ।\nशुरुआती स्क्रीन के “🎴 अपने कैरेक्टर से” में “⚔ चुनो और लड़ो” और “🔥 सेव योद्धा 5 मुक़ाबले” हैं, और सिर्फ़ देखने के लिए “🏆 सेव किरदारों का टूर्नामेंट” और “📊 सेव किरदारों की लीग” (2 या ज़्यादा सेव हों तो)।\nदेखते समय “⏩ नतीजे तक आगे बढ़ें” से जल्दी नतीजा दिखता है। बीच में रोकें तो बाद में वहीं से जारी रख सकते हैं।",
       "guide.b7": "योद्धा, बैज और सेटिंग सिर्फ़ इसी फ़ोन में रहते हैं, कहीं भेजे नहीं जाते।\nदूसरे फ़ोन पर ले जाने के लिए ⚙ में “बैकअप” दबाकर कोड “कॉपी” करो। नए फ़ोन में ⚙ के “वापस लाओ” में कोड चिपकाकर फिर “वापस लाओ” दबाओ।\nएक योद्धा दोस्त को देने के लिए सेव सूची में 🎁 दबाओ। दोस्त कोड को “🎁 योद्धा पाओ (कोड से)” में चिपकाकर “जोड़ो” दबाए।",
       "guide.b8": "“सेटिंग” (नीचे ⚙) में “आवाज़” का स्तर बदलो (एकदम बाईं ओर “म्यूट”), और “इफ़ेक्ट” व “कंपन” को “चालू” या “बंद” करो।\nभाषा नीचे 🌐 से चुनो।\nयह गाइड कभी भी फिर देख सकते हो: “सेटिंग”, फिर “कैसे खेलें”, फिर “फिर से देखो”।"
     },
@@ -3590,6 +3668,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} damage",
       "battle.double_action": "{name} AKSI GANDA!",
       "battle.down": "{name} tak bisa bertarung lagi!",
+      "battle.judge": "Belum ada pemenang setelah {n} giliran. {name} menang karena persentase sisa HP-nya lebih besar!",
+      "battle.judge_even": "Belum ada pemenang setelah {n} giliran. Persentase sisa HP sama, jadi diundi: {name} menang!",
       "battle.first_strike": "{name} menyerang duluan!",
       "battle.gave_up": "{name} menyerah…",
       "battle.healed": "HP {name} pulih {n}!",
@@ -3840,6 +3920,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "Playoff penentu seri",
       "watch.quit": "Berhenti menonton",
       "watch.quit_confirm": "Berhenti menonton dan kembali?",
+      "watch.skip": "⏩ Lompat ke hasil",
+      "watch.champ_count": "Juara {n} kali",
+      "watch.champ_head": "Juara sebelumnya",
+      "watch.resume": "Lanjutkan",
+      "watch.resume_desc": "Pertandingan selesai: {n} (yang belum selesai diulang dari awal)",
+      "watch.restart": "Mulai dari awal",
+      "watch.restart_desc": "Mulai dengan undian baru",
       "watch.rank": "Peringkat {n}",
       "watch.rematch": "Sekali lagi",
       "watch.round_final": "Final",
@@ -3948,7 +4035,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "Saat giliranmu, ketuk salah satu dari 4 jurus. Setiap tombol juga menampilkan penjelasan jurusnya.\nBuat HP lawan jadi 0 untuk menang.\nUntuk berhenti, ketuk “🏳 Menyerah” (dihitung kalah).\nDi pertarungan sendiri, atur kecepatannya di atas lewat “Kecepatan pertarungan”.",
       "guide.b4": "Main sendiri berarti melawan 5 musuh acak berturut-turut. HP-mu pulih penuh sebelum tiap pertarungan.\nMenang 5 kali berarti lulus: kamu dapat lencana ★ dan tingkat berikutnya terbuka (total 7).\nKalau ketujuhnya lulus, muncul “♾ Battle Kacau Tanpa Akhir” yang terus berlanjut sampai kamu kalah.",
       "guide.b5": "“🤝 Berdua (1 perangkat)”: 1P lalu 2P membuat petarung (“Konfirmasi 1P ▶” lalu “Mulai Bertarung ▶”) dan bergantian di satu perangkat.\n“📱 2 perangkat (QR)”: kalian berdua membuat petarung dan mengetuk “Lanjut ▶”. Tunjukkan QR-mu ke teman, lalu pindai QR-nya dengan “📷 Pindai QR teman”.\nSetelah keduanya selesai memindai, ketuk “▶ Mulai bertarung”. Kamu melawan petarung temanmu di perangkatmu sendiri (perangkat tidak saling terhubung).",
-      "guide.b6": "Ketuk “💾 Simpan karakter ini” saat membuat petarung untuk menyimpan sampai 20. Panggil lagi dengan “📁 Dari tersimpan” lalu ketuk “▶ Pakai”.\nDi layar judul, “🎴 Pakai karaktermu” berisi “⚔ Pilih & bertarung” dan “🔥 5 beruntun (tersimpan)”, juga mode tonton saja “🏆 Turnamen karakter tersimpan” dan “📊 Liga karakter tersimpan” (minimal 2 tersimpan).",
+      "guide.b6": "Ketuk “💾 Simpan karakter ini” saat membuat petarung untuk menyimpan sampai 20. Panggil lagi dengan “📁 Dari tersimpan” lalu ketuk “▶ Pakai”.\nDi layar judul, “🎴 Pakai karaktermu” berisi “⚔ Pilih & bertarung” dan “🔥 5 beruntun (tersimpan)”, juga mode tonton saja “🏆 Turnamen karakter tersimpan” dan “📊 Liga karakter tersimpan” (minimal 2 tersimpan).\nSaat menonton, “⏩ Lompat ke hasil” langsung ke akhir. Kalau berhenti di tengah, nanti bisa dilanjutkan.",
       "guide.b7": "Petarung, lencana, dan pengaturan hanya ada di perangkat ini dan tidak dikirim ke mana pun.\nUntuk pindah perangkat, ketuk “Cadangkan” di ⚙ lalu “Salin” untuk menyalin kodenya. Di perangkat baru, tempel di “Pulihkan” pada ⚙ lalu ketuk “Pulihkan”.\nUntuk memberi satu petarung ke teman, ketuk 🎁 di daftar tersimpan. Temanmu menempel kodenya di “🎁 Terima petarung (dari kode)” lalu mengetuk “Tambahkan”.",
       "guide.b8": "Di “Pengaturan” (⚙ di bawah), atur volume “Suara” (paling kiri “Bisu”) dan ubah “Efek” serta “Getaran” ke “NYALA” atau “MATI”.\nPilih bahasa dengan 🌐 di bawah.\nPanduan ini bisa dilihat lagi kapan saja: “Pengaturan”, lalu “Cara bermain”, lalu “Lihat lagi”."
     },
@@ -3984,6 +4071,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} danni",
       "battle.double_action": "{name}: DOPPIA AZIONE!",
       "battle.down": "{name} non può più combattere!",
+      "battle.judge": "Nessun K.O. dopo {n} turni. Vince {name}, con la percentuale di HP rimasti più alta!",
+      "battle.judge_even": "Nessun K.O. dopo {n} turni. Stessa percentuale di HP rimasti: si tira a sorte e vince {name}!",
       "battle.first_strike": "{name} colpisce per primo!",
       "battle.gave_up": "{name} si è arreso…",
       "battle.healed": "{name} recupera {n} HP!",
@@ -4234,6 +4323,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "Spareggio",
       "watch.quit": "Smetti di guardare",
       "watch.quit_confirm": "Smettere di guardare e tornare?",
+      "watch.skip": "⏩ Vai al risultato",
+      "watch.champ_count": "Tornei vinti: {n}",
+      "watch.champ_head": "Campioni precedenti",
+      "watch.resume": "Continua",
+      "watch.resume_desc": "Incontri finiti: {n} (quello a metà ricomincia)",
+      "watch.restart": "Ricomincia",
+      "watch.restart_desc": "Riparti con un nuovo sorteggio",
       "watch.rank": "{n}º",
       "watch.rematch": "Ancora",
       "watch.round_final": "Finale",
@@ -4342,7 +4438,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "Al tuo turno tocca una delle tue 4 tecniche. Ogni pulsante mostra anche cosa fa la tecnica.\nPorta a 0 gli HP dell’avversario per vincere.\nPer smettere tocca «🏳 Resa» (conta come sconfitta).\nNelle battaglie da solo puoi cambiare il ritmo in alto con «Velocità di battaglia».",
       "guide.b4": "Da solo affronti 5 nemici casuali uno dopo l’altro. I tuoi HP tornano pieni prima di ogni battaglia.\nVinci tutte e 5 per superare il livello: ottieni una medaglia ★ e si apre la difficoltà successiva (7 in tutto).\nSe le superi tutte e 7, appare «♾ Battaglia Caos Infinita», che continua finché non perdi.",
       "guide.b5": "«🤝 In due (1 dispositivo)»: 1P e poi 2P creano il proprio guerriero («Conferma 1P ▶» e poi «Inizia battaglia ▶») e fanno a turno sullo stesso dispositivo.\n«📱 2 dispositivi (QR)»: entrambi create un guerriero e toccate «Avanti ▶». Mostra il tuo QR all’amico, poi scansiona il suo con «📷 Scansiona il QR dell'amico».\nQuando avete scansionato entrambi, tocca «▶ Inizia la battaglia». Combatti contro il guerriero del tuo amico sul tuo dispositivo (i dispositivi non si collegano tra loro).",
-      "guide.b6": "Tocca «💾 Salva questo personaggio» durante la creazione per tenerne fino a 20. Richiamali con «📁 Dai salvati» e tocca «▶ Usa».\nNella schermata del titolo, «🎴 I tuoi personaggi» offre «⚔ Scegli e combatti» e «🔥 5 di fila (salvati)», più, solo da guardare, «🏆 Torneo dei personaggi» e «📊 Girone dei personaggi» (con almeno 2 salvati).",
+      "guide.b6": "Tocca «💾 Salva questo personaggio» durante la creazione per tenerne fino a 20. Richiamali con «📁 Dai salvati» e tocca «▶ Usa».\nNella schermata del titolo, «🎴 I tuoi personaggi» offre «⚔ Scegli e combatti» e «🔥 5 di fila (salvati)», più, solo da guardare, «🏆 Torneo dei personaggi» e «📊 Girone dei personaggi» (con almeno 2 salvati).\nMentre guardi, «⏩ Vai al risultato» salta alla fine. Se ti fermi a metà, potrai continuare dopo.",
       "guide.b7": "Guerrieri, medaglie e impostazioni restano solo su questo dispositivo e non vengono inviati da nessuna parte.\nPer passare a un altro dispositivo, tocca «Backup» in ⚙ e poi «Copia» per copiare il codice. Sul nuovo dispositivo incollalo in «Ripristina» di ⚙ e tocca «Ripristina».\nPer regalare un guerriero a un amico, tocca 🎁 nell’elenco dei salvati. L’amico incolla il codice in «🎁 Ricevi un combattente (da codice)» e tocca «Aggiungi».",
       "guide.b8": "In «Impostazioni» (⚙ in basso) regola il volume di «Audio» (tutto a sinistra è «Muto») e metti «Effetti» e «Vibrazione» su «SÌ» o «NO».\nScegli la lingua con 🌐 in basso.\nPuoi rivedere questa guida quando vuoi: «Impostazioni», poi «Come si gioca», poi «Rivedi»."
     },
@@ -4378,6 +4474,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} 데미지",
       "battle.double_action": "{name}, 2회 행동 발동!",
       "battle.down": "{name}은(는) 더 이상 싸울 수 없다!",
+      "battle.judge": "{n}턴이 지나도 승부가 나지 않았어. 남은 HP 비율이 더 높은 {name}의 승리!",
+      "battle.judge_even": "{n}턴이 지나도 승부가 나지 않았어. 남은 HP 비율이 같아서 제비뽑기로 {name}의 승리!",
       "battle.first_strike": "{name}의 선제공격!",
       "battle.gave_up": "{name}은(는) 항복했다…",
       "battle.healed": "{name}의 HP가 {n} 회복!",
@@ -4628,6 +4726,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "동률 플레이오프",
       "watch.quit": "관전 그만두기",
       "watch.quit_confirm": "관전을 그만두고 돌아갈까요?",
+      "watch.skip": "⏩ 결과까지 넘기기",
+      "watch.champ_count": "우승 {n}회",
+      "watch.champ_head": "지난 우승자",
+      "watch.resume": "이어서 하기",
+      "watch.resume_desc": "끝난 경기: {n} (하던 경기는 처음부터)",
+      "watch.restart": "처음부터 하기",
+      "watch.restart_desc": "대진을 새로 짜서 시작해요",
       "watch.rank": "{n}위",
       "watch.rematch": "한 번 더",
       "watch.round_final": "결승",
@@ -4736,7 +4841,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "내 차례가 되면 기술 4개 중 하나를 눌러. 버튼 안에 기술 설명도 나와.\n상대의 HP를 0으로 만들면 이겨.\n그만두고 싶으면 “🏳 항복”을 눌러(지는 걸로 처리돼).\n혼자서 하는 배틀에서는 위의 “배틀 속도”로 빠르기를 바꿀 수 있어.",
       "guide.b4": "혼자서 하면 랜덤한 적 5명과 연달아 싸워. HP는 배틀마다 다시 가득 차.\n5번 다 이기면 클리어! ★ 배지를 받고 다음 난이도가 열려(모두 7개).\n7개를 다 클리어하면 “♾ 무한 엉망진창 배틀”이 나타나. 질 때까지 계속되는 도전 모드야.",
       "guide.b5": "“🤝 둘이서(한 대로)”는 1P와 2P가 차례로 캐릭터를 만들고(“1P 확정 ▶” 다음 “대전 스타트 ▶”) 한 대를 번갈아 쓰며 싸워.\n“📱 두 대로(QR 대전)”는 둘 다 캐릭터를 만들고 “다음 ▶”을 눌러. 내 QR을 친구에게 보여 주고, “📷 상대의 QR 읽기”로 친구의 QR을 찍어.\n둘 다 읽었으면 “▶ 배틀 스타트”. 내 기기에서 친구의 캐릭터와 싸워(기기끼리 통신은 안 해).",
-      "guide.b6": "만들 때 “💾 이 캐릭터 저장”으로 20명까지 남길 수 있어. “📁 저장한 캐릭터에서”로 불러와서 “▶ 사용”.\n타이틀의 “🎴 내 캐릭터로”에서는 “⚔ 골라서 대전”, “🔥 저장 캐릭터 5연전”, 그리고 보기만 하는 “🏆 저장 캐릭터 토너먼트”와 “📊 저장 캐릭터 리그전”(2명 이상)을 할 수 있어.",
+      "guide.b6": "만들 때 “💾 이 캐릭터 저장”으로 20명까지 남길 수 있어. “📁 저장한 캐릭터에서”로 불러와서 “▶ 사용”.\n타이틀의 “🎴 내 캐릭터로”에서는 “⚔ 골라서 대전”, “🔥 저장 캐릭터 5연전”, 그리고 보기만 하는 “🏆 저장 캐릭터 토너먼트”와 “📊 저장 캐릭터 리그전”(2명 이상)을 할 수 있어.\n관전 중에 “⏩ 결과까지 넘기기”를 누르면 바로 결과를 볼 수 있어. 중간에 그만둬도 이어서 할 수 있어.",
       "guide.b7": "캐릭터·배지·설정은 이 기기 안에만 남고 어디에도 보내지 않아.\n기기를 바꿀 때는 ⚙의 “백업”에서 나온 코드를 “복사”해. 새 기기에서 ⚙의 “복원”에 붙여 넣고 “복원하기”.\n캐릭터 하나만 친구에게 줄 때는 저장 목록의 🎁. 받는 쪽은 “🎁 전사 받기(코드로)”에 붙여 넣고 “추가하기”.",
       "guide.b8": "“설정”(아래 ⚙)에서 “소리” 크기(맨 왼쪽은 “음소거”)와 “이펙트” “진동”의 “켬” “끔”을 바꿀 수 있어.\n언어는 아래 🌐에서 골라.\n이 안내는 언제든 다시 볼 수 있어: “설정”, 다음 “노는 법”, 다음 “다시 보기”."
     },
@@ -4772,6 +4877,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} de dano",
       "battle.double_action": "{name}: AÇÃO DUPLA!",
       "battle.down": "{name} não pode mais lutar!",
+      "battle.judge": "Sem nocaute após {n} turnos. {name} vence por ter a maior porcentagem de HP!",
+      "battle.judge_even": "Sem nocaute após {n} turnos. A porcentagem de HP é igual, então houve sorteio: {name} vence!",
       "battle.first_strike": "{name} ataca primeiro!",
       "battle.gave_up": "{name} desistiu…",
       "battle.healed": "{name} recuperou {n} de HP!",
@@ -5022,6 +5129,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "Desempate",
       "watch.quit": "Parar de assistir",
       "watch.quit_confirm": "Parar de assistir e voltar?",
+      "watch.skip": "⏩ Pular para o resultado",
+      "watch.champ_count": "Torneios vencidos: {n}",
+      "watch.champ_head": "Campeões anteriores",
+      "watch.resume": "Continuar",
+      "watch.resume_desc": "Lutas terminadas: {n} (a que ficou pela metade recomeça)",
+      "watch.restart": "Começar de novo",
+      "watch.restart_desc": "Começar com um novo sorteio",
       "watch.rank": "{n}º",
       "watch.rematch": "Mais uma vez",
       "watch.round_final": "Final",
@@ -5130,7 +5244,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "Na sua vez, toque em um dos seus 4 golpes. Cada botão também mostra o que o golpe faz.\nDeixe o HP do rival em 0 para vencer.\nPara parar, toque em “🏳 Desistir” (conta como derrota).\nNas batalhas sozinho, mude o ritmo lá em cima com “Velocidade de batalha”.",
       "guide.b4": "Sozinho, você enfrenta 5 inimigos sorteados, um após o outro. Seu HP volta ao máximo antes de cada batalha.\nVença as 5 para passar: você ganha um emblema ★ e a próxima dificuldade é liberada (7 no total).\nSe passar as 7, aparece “♾ Batalha Caótica Infinita”, que continua até você perder.",
       "guide.b5": "“🤝 2 jogadores (1 aparelho)”: 1P e depois 2P criam seus lutadores (“Confirmar 1P ▶” e depois “Começar batalha ▶”) e revezam no mesmo aparelho.\n“📱 2 aparelhos (QR)”: os dois criam um lutador e tocam em “Avançar ▶”. Mostre seu QR ao amigo e escaneie o dele com “📷 Escanear QR do amigo”.\nQuando os dois tiverem escaneado, toque em “▶ Começar batalha”. Você luta contra o lutador do amigo no seu próprio aparelho (os aparelhos não se conectam entre si).",
-      "guide.b6": "Toque em “💾 Salvar este personagem” ao criar para guardar até 20. Chame-os com “📁 Dos salvos” e toque em “▶ Usar”.\nNa tela de título, “🎴 Seus personagens” oferece “⚔ Escolher e lutar” e “🔥 5 seguidas (salvos)”, além de, só para assistir, “🏆 Torneio dos personagens” e “📊 Liga dos personagens” (com 2 ou mais salvos).",
+      "guide.b6": "Toque em “💾 Salvar este personagem” ao criar para guardar até 20. Chame-os com “📁 Dos salvos” e toque em “▶ Usar”.\nNa tela de título, “🎴 Seus personagens” oferece “⚔ Escolher e lutar” e “🔥 5 seguidas (salvos)”, além de, só para assistir, “🏆 Torneio dos personagens” e “📊 Liga dos personagens” (com 2 ou mais salvos).\nAo assistir, “⏩ Pular para o resultado” leva ao fim. Se parar no meio, dá para continuar depois.",
       "guide.b7": "Lutadores, emblemas e ajustes ficam só neste aparelho e não são enviados para lugar nenhum.\nPara trocar de aparelho, toque em “Backup” em ⚙ e depois em “Copiar” para copiar o código. No aparelho novo, cole em “Restaurar” de ⚙ e toque em “Restaurar”.\nPara dar um lutador a um amigo, toque em 🎁 na lista de salvos. O amigo cola o código em “🎁 Receber um lutador (por código)” e toca em “Adicionar”.",
       "guide.b8": "Em “Ajustes” (⚙ embaixo), ajuste o volume do “Som” (bem à esquerda fica “Mudo”) e deixe “Efeitos” e “Vibração” em “SIM” ou “NÃO”.\nEscolha o idioma com 🌐 embaixo.\nVocê pode ver este guia de novo quando quiser: “Ajustes”, depois “Como jogar”, depois “Ver de novo”."
     },
@@ -5166,6 +5280,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n} урона",
       "battle.double_action": "{name}: ДВОЙНОЙ ХОД!",
       "battle.down": "{name} больше не может сражаться!",
+      "battle.judge": "За {n} ходов никто не пал. Побеждает {name}: у этой стороны осталась большая доля HP!",
+      "battle.judge_even": "За {n} ходов никто не пал. Доля HP одинакова, решил жребий: побеждает {name}!",
       "battle.first_strike": "{name} бьёт первым!",
       "battle.gave_up": "{name} сдался…",
       "battle.healed": "{name} восстановил {n} HP!",
@@ -5416,6 +5532,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "Дополнительный матч",
       "watch.quit": "Закончить просмотр",
       "watch.quit_confirm": "Закончить просмотр и вернуться?",
+      "watch.skip": "⏩ Перейти к итогу",
+      "watch.champ_count": "Побед в турнирах: {n}",
+      "watch.champ_head": "Прошлые чемпионы",
+      "watch.resume": "Продолжить",
+      "watch.resume_desc": "Сыграно боёв: {n} (незаконченный бой начнётся заново)",
+      "watch.restart": "Начать заново",
+      "watch.restart_desc": "Начать с новой жеребьёвкой",
       "watch.rank": "{n}-е место",
       "watch.rematch": "Ещё раз",
       "watch.round_final": "Финал",
@@ -5524,7 +5647,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "В свой ход нажми один из 4 приёмов. На каждой кнопке также написано, что делает приём.\nДоведи HP соперника до 0, чтобы победить.\nЧтобы прекратить, нажми «🏳 Сдаться» (это засчитывается как поражение).\nВ одиночных боях темп меняется вверху, в строке «Скорость боя».",
       "guide.b4": "В одиночной игре ты сражаешься с 5 случайными врагами подряд. Перед каждым боем HP восстанавливается полностью.\nПобеди всех 5, чтобы пройти: получишь значок ★, и откроется следующая сложность (всего 7).\nЕсли пройдёшь все 7, появится «♾ Бесконечный хаос-батл»: он идёт, пока ты не проиграешь.",
       "guide.b5": "«🤝 Вдвоём (1 устройство)»: 1P, потом 2P создают бойцов («Готово 1P ▶», затем «Начать бой ▶») и ходят по очереди на одном устройстве.\n«📱 2 устройства (QR)»: оба создают бойца и нажимают «Дальше ▶». Покажи свой QR другу и отсканируй его QR кнопкой «📷 Сканировать QR друга».\nКогда оба отсканировали, нажми «▶ Начать бой». Ты сражаешься с бойцом друга на своём устройстве (устройства не связываются между собой).",
-      "guide.b6": "Кнопкой «💾 Сохранить этого бойца» можно хранить до 20 бойцов. Вызови их через «📁 Из сохранённых» и нажми «▶ Взять».\nНа титульном экране в «🎴 Свои бойцы» есть «⚔ Выбрать и в бой» и «🔥 5 подряд (сохранённые)», а также только для просмотра «🏆 Турнир персонажей» и «📊 Круговой турнир персонажей» (от 2 сохранённых).",
+      "guide.b6": "Кнопкой «💾 Сохранить этого бойца» можно хранить до 20 бойцов. Вызови их через «📁 Из сохранённых» и нажми «▶ Взять».\nНа титульном экране в «🎴 Свои бойцы» есть «⚔ Выбрать и в бой» и «🔥 5 подряд (сохранённые)», а также только для просмотра «🏆 Турнир персонажей» и «📊 Круговой турнир персонажей» (от 2 сохранённых).\nВо время просмотра «⏩ Перейти к итогу» сразу покажет результат. Если прервать, потом можно продолжить.",
       "guide.b7": "Бойцы, значки и настройки хранятся только на этом устройстве и никуда не отправляются.\nЧтобы перейти на другое устройство, нажми «Копия» в ⚙ и скопируй код кнопкой «Копировать». На новом устройстве вставь его в «Восстановить» в ⚙ и нажми «Восстановить».\nЧтобы подарить одного бойца другу, нажми 🎁 в списке сохранённых. Друг вставляет код в «🎁 Получить бойца (по коду)» и нажимает «Добавить».",
       "guide.b8": "В разделе «Настройки» (⚙ внизу) настрой громкость «Звук» (крайнее левое положение: «Без звука») и переключай «Эффекты» и «Вибрация» на «ВКЛ» или «ВЫКЛ».\nЯзык выбирается кнопкой 🌐 внизу.\nЭту подсказку можно открыть снова в любой момент: «Настройки», затем «Как играть», затем «Показать снова»."
     },
@@ -5560,6 +5683,8 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "battle.dmg": "{n}伤害",
       "battle.double_action": "{name}发动2次行动！",
       "battle.down": "{name}无法再战斗了！",
+      "battle.judge": "打了{n}回合仍未分胜负。剩余HP比例更高的{name}获胜！",
+      "battle.judge_even": "打了{n}回合仍未分胜负。剩余HP比例相同，抽签决定：{name}获胜！",
       "battle.first_strike": "{name}抢先攻击！",
       "battle.gave_up": "{name}认输了…",
       "battle.healed": "{name}恢复了{n}HP！",
@@ -5810,6 +5935,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "watch.playoff": "同分加赛",
       "watch.quit": "结束观战",
       "watch.quit_confirm": "结束观战并返回吗？",
+      "watch.skip": "⏩ 直接看结果",
+      "watch.champ_count": "夺冠{n}次",
+      "watch.champ_head": "历届冠军",
+      "watch.resume": "接着看",
+      "watch.resume_desc": "已结束的比赛：{n}场（没打完的那场从头开始）",
+      "watch.restart": "重新开始",
+      "watch.restart_desc": "重新抽签后开始",
       "watch.rank": "第{n}名",
       "watch.rematch": "再来一次",
       "watch.round_final": "决赛",
@@ -5918,7 +6050,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       "guide.b3": "轮到你时，从4个招式里点一个。每个按钮上也会显示招式的说明。\n把对手的HP打到0就赢了。\n想停下来就点“🏳 认输”（算作输）。\n单人战斗时，可以在上方的“战斗速度”调整快慢。",
       "guide.b4": "单人模式要连续和5个随机敌人战斗。每场战斗前HP都会回满。\n5场全胜就过关：获得★徽章，并解锁下一个难度（共7个）。\n7个难度全部过关后会出现“♾ 无限混乱大乱斗”，一直打到输为止。",
       "guide.b5": "“🤝 双人（1台设备）”：1P和2P依次做战士（“确定1P ▶”然后“开始对战 ▶”），在同一台设备上轮流战斗。\n“📱 2台设备（QR对战）”：两人各做一个战士并点“下一步 ▶”。把自己的QR给朋友看，再用“📷 读取对方的QR”读取朋友的QR。\n两人都读取后点“▶ 开始战斗”。你在自己的设备上和朋友的战士战斗（两台设备之间不通信）。",
-      "guide.b6": "做战士时点“💾 保存这个角色”，最多能保存20个。用“📁 从保存的角色”叫出来，再点“▶ 使用”。\n标题画面的“🎴 用自己的角色”里有“⚔ 挑选对战”和“🔥 保存角色5连战”，还有只能观看的“🏆 存档角色锦标赛”和“📊 存档角色循环赛”（需要保存2个以上）。",
+      "guide.b6": "做战士时点“💾 保存这个角色”，最多能保存20个。用“📁 从保存的角色”叫出来，再点“▶ 使用”。\n标题画面的“🎴 用自己的角色”里有“⚔ 挑选对战”和“🔥 保存角色5连战”，还有只能观看的“🏆 存档角色锦标赛”和“📊 存档角色循环赛”（需要保存2个以上）。\n观战时按“⏩ 直接看结果”可以直接看到胜负。中途退出后，还能接着看。",
       "guide.b7": "战士、徽章和设置只保存在这台设备里，不会发送到任何地方。\n换设备时，在 ⚙ 点“备份”，再点“复制”复制代码。在新设备的 ⚙ 里把代码粘贴到“恢复”，再点“恢复”。\n只想把1个战士送给朋友时，点保存列表里的 🎁。朋友把代码粘贴到“🎁 接收战士（用代码）”，再点“添加”。",
       "guide.b8": "在“设置”（下方的 ⚙）里可以调整“声音”的大小（最左边是“静音”），以及“特效”“震动”的“开”“关”。\n语言用下方的 🌐 选择。\n本说明随时可以重新查看：“设置”→“玩法”→“再看一次”。"
     }
@@ -6152,7 +6284,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     return AC;
   }
   function beep(freq, dur, type, vol, when) {
-    if (settings.vol <= 0) return;
+    if (settings.vol <= 0 || fastQ) return;
     var c = ac(); if (!c) return;
     var t = c.currentTime + (when || 0);
     var o = c.createOscillator(), g = c.createGain();
@@ -6162,7 +6294,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur);
   }
   function sweep(f1, f2, dur, type, vol) {
-    if (settings.vol <= 0) return;
+    if (settings.vol <= 0 || fastQ) return;
     var c = ac(); if (!c) return; var t = c.currentTime;
     var o = c.createOscillator(), g = c.createGain();
     o.type = type || "sawtooth"; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
@@ -6170,10 +6302,10 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur);
   }
   function noise(dur, vol) {
-    if (settings.vol <= 0) return;
+    if (settings.vol <= 0 || fastQ) return;
     var c = ac(); if (!c) return;
     var n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+    for (var i = 0; i < n; i++) d[i] = (fxRnd() * 2 - 1) * Math.pow(1 - i / n, 2);
     var s = c.createBufferSource(); s.buffer = buf; var g = c.createGain(); g.gain.value = (vol || 0.18) * settings.vol;
     s.connect(g); g.connect(c.destination); s.start();
   }
@@ -6290,7 +6422,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     }, song.tempo);
   }
   var resultBGM = null;   // リザルト表示中の曲(WIN/LOSE)を保持＝音ON/OFF切替で復帰できるように
-  function startBGM() { resultBGM = null; playBGMSong(BGM_SONGS[Math.floor(Math.random() * BGM_SONGS.length)]); }   // バトル：3曲からランダム
+  function startBGM() { resultBGM = null; playBGMSong(BGM_SONGS[Math.floor(fxRnd() * BGM_SONGS.length)]); }   // バトル：3曲からランダム
   function startTitleBGM() { resultBGM = null; playBGMSong(TITLE_SONG); }
   function startMenuBGM() { resultBGM = null; if (bgmSong === MENU_SONG && bgmTimer) return; playBGMSong(MENU_SONG); }   // 選択系画面（画面をまたいでも途切れず継続）
   function startWinBGM() { resultBGM = WIN_SONG; playBGMSong(WIN_SONG); }
@@ -6973,7 +7105,21 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   var watch = null;         // 観戦モードの状態（通常時は null）。トーナメント/そうあたりせんの進行を持つ
   var watchEntrants = [];   // 観戦の参加者 [{ data, name }]（idは配列の添字）
   var BSPEED = 1;           // 観戦モードの倍速係数（通常プレイでは必ず 1）。タイマー/アニメを ÷BSPEED して速める
-  function bwait(fn, ms) { return setTimeout(fn, ms / BSPEED); }   // 観戦の倍速に追従する setTimeout
+  // 見た目だけに使う乱数（音・ゆれ・稲妻・炎）。勝ち負けを決める Math.random の並びを乱さない＝早送りしても ふつうに見たときと同じ結果になる
+  var fxSeed = 12345;
+  function fxRnd() { fxSeed = (fxSeed * 16807) % 2147483647; return fxSeed / 2147483647; }
+  var steps = [];      // 戦闘中の「つぎの一手」の予約 {fn, b, done}。早送りのときは ここから引きとる
+  var fastQ = null;    // 観戦の「結果まで すすめる」中だけ 配列（このあいだは 描画と音を出さない）
+  function addStep(fn) { var s = { fn: fn, b: battle, done: false }; steps.push(s); return s; }
+  function runStep(s) {
+    if (s.done) return;
+    s.done = true; var i = steps.indexOf(s); if (i >= 0) steps.splice(i, 1);
+    if (s.fn) s.fn();
+  }
+  function bwait(fn, ms) {   // 観戦の倍速に追従する setTimeout
+    if (fastQ) { fastQ.push(fn); return 0; }
+    var s = addStep(fn); return setTimeout(function () { runStep(s); }, ms / BSPEED);
+  }
 
   function setupLabel() {
     if (setupTarget === "p1") return "1P";
@@ -7080,6 +7226,24 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function loadSaved() { try { var a = JSON.parse(localStorage.getItem("dbvs_saved") || "[]"); return Array.isArray(a) ? a.slice(0, MAX_SAVED) : []; } catch (e) { return []; } }
   // 保存できたら true。容量いっぱい・保存が使えない環境では false（呼ぶ側で「ほぞんした」を出さずに知らせる）
   function persistSaved(arr) { try { localStorage.setItem("dbvs_saved", JSON.stringify(arr.slice(0, MAX_SAVED))); return true; } catch (e) { return false; } }
+  /* 観戦大会の優勝回数: localStorage dbvs_wins = { 保存コードそのもの: 回数 }。引き継ぎ・取り消しコードの形は変えない。
+     こわれていて読めないときは 書きかえない（元の文を のこす） */
+  function loadWins() {
+    try { var o = JSON.parse(localStorage.getItem("dbvs_wins") || "{}"); return (o && typeof o === "object" && !Array.isArray(o)) ? o : null; } catch (e) { return null; }
+  }
+  function winCount(raw) { var o = loadWins(), n = (o && Object.prototype.hasOwnProperty.call(o, raw)) ? Math.floor(o[raw]) : 0; return n > 0 ? n : 0; }
+  function saveWins(o) { try { localStorage.setItem("dbvs_wins", JSON.stringify(o)); } catch (e) {} }
+  function addWin(raw) { var o = loadWins(); if (!o || !raw) return; o[raw] = winCount(raw) + 1; saveWins(o); }
+  function dropWin(raw, remaining) {   // 消したキャラの回数も消す（同じ中身のキャラが残っているときは のこす）
+    var o = loadWins(); if (!o || remaining.indexOf(raw) >= 0 || !Object.prototype.hasOwnProperty.call(o, raw)) return;
+    delete o[raw]; saveWins(o);
+  }
+  function champBadge(raw) {   // 0回は何も出さない
+    var n = winCount(raw); if (!n) return null;
+    var s = document.createElement("span"); s.className = "champbadge"; s.textContent = "🏆" + n;
+    s.setAttribute("role", "img"); s.setAttribute("aria-label", t("watch.champ_count", {n: n}));
+    return s;
+  }
   // 読み上げソフトへの知らせ（画面には出ない aria-live 領域。ボタンの文字が「✓ ほぞんした！」に変わるだけだと伝わらないため）
   function srSay(msg) {
     var r = $("srlive"); if (!r) return;
@@ -7106,7 +7270,9 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function b64enc(s) { return btoa(unescape(encodeURIComponent(s))); }   // UTF-8安全なbase64
   function b64dec(s) { return decodeURIComponent(escape(atob(s))); }
   function makeBackup() {
-    var payload = { v: 1, p: soloProgress, s: loadSaved(), c: settings, b: getInfinityBest() };   // バッジ進捗・保存戦士(最大20)・設定・無限最高記録
+    var saved = loadSaved(), wins = {};
+    for (var i = 0; i < saved.length; i++) { var n = winCount(saved[i]); if (n) wins[saved[i]] = n; }
+    var payload = { v: 1, p: soloProgress, s: saved, c: settings, b: getInfinityBest(), w: wins };   // バッジ進捗・保存戦士(最大20)・設定・無限最高記録・大会の優勝回数
     return "DBVSB1." + b64enc(JSON.stringify(payload));
   }
   function applyBackup(code) {
@@ -7114,7 +7280,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     if (code.indexOf("DBVSB1.") !== 0) throw new Error("format");
     var obj = JSON.parse(b64dec(code.slice(7)));
     // 書き込みに失敗したら（容量いっぱい・保存できない設定）「コードがちがう」ではなく Error("storage") にし、書きかけは元に戻す
-    var keys = ["dbvs_progress", "dbvs_saved", "dbvs_settings", "dbvs_infinity_best"], old = {};
+    var keys = ["dbvs_progress", "dbvs_saved", "dbvs_settings", "dbvs_infinity_best", "dbvs_wins"], old = {};
     try { for (var ki = 0; ki < keys.length; ki++) old[keys[ki]] = localStorage.getItem(keys[ki]); } catch (e) { throw new Error("storage"); }
     function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { throw new Error("storage"); } }
     try {
@@ -7123,6 +7289,14 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
         var okSaved = [];
         for (var si = 0; si < obj.s.length && okSaved.length < MAX_SAVED; si++) { if (typeof obj.s[si] === "string" && decodeFighter(obj.s[si])) okSaved.push(obj.s[si]); }
         put("dbvs_saved", JSON.stringify(okSaved));
+        if (obj.w && typeof obj.w === "object" && !Array.isArray(obj.w)) {   // w が無い古いコードでは 優勝回数は そのまま
+          var okWins = {};
+          for (var wi = 0; wi < okSaved.length; wi++) {
+            var wn = Object.prototype.hasOwnProperty.call(obj.w, okSaved[wi]) ? obj.w[okSaved[wi]] : 0;
+            if (typeof wn === "number" && wn >= 1) okWins[okSaved[wi]] = Math.floor(wn);
+          }
+          put("dbvs_wins", JSON.stringify(okWins));
+        }
       }
       if (obj.c && typeof obj.c === "object") put("dbvs_settings", JSON.stringify(obj.c));
       if (typeof obj.b === "number" && obj.b > 0) put("dbvs_infinity_best", String(obj.b));
@@ -7213,12 +7387,13 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
         // 確かめは askBox（Play版はアプリの中の いいえ/はい・Web版は今までどおり confirm）。答えのあとに続きをする
         askBox(t("saved.delete_confirm", {name: nameForAsk}), function (ok) {
           if (!ok) return;
-          var a2 = loadSaved(); a2.splice(idx, 1);
+          var a2 = loadSaved(), gone = a2.splice(idx, 1)[0];
           if (makeRoom) {   // 空きができた→保留中の新キャラをその場で保存（削除と保存を1操作で完結）
             a2.push(makeRoom.raw);
             var fr = makeRoom.from, nd = decodeFighter(makeRoom.raw);
             makeRoom = null;
             if (!persistSaved(a2)) { alert(t("saved.save_failed")); openSaved(); return; }   // 保存できなかった＝消してもいないし、ほぞんもしていない
+            dropWin(gone, a2);
             sfx.select();
             if (fr === "receive") {
               alert(t("backup.fighter_joined", {name: (nd && nd.name) || t("backup.a_fighter")}));
@@ -7230,7 +7405,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
               srSay(t("setup.saved_done"));
               setTimeout(function () { setSetupTexts(); }, 1200);
             }
-          } else { if (!persistSaved(a2)) alert(t("saved.save_failed")); openSaved(); }
+          } else { if (!persistSaved(a2)) alert(t("saved.save_failed")); else dropWin(gone, a2); openSaved(); }
         });
       };
       return del;
@@ -7243,6 +7418,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       var info = document.createElement("div"); info.className = "savedinfo";
       var nm = document.createElement("div"); nm.className = "savedname"; nm.textContent = data.name || t("common.noname");
       var st = document.createElement("div"); st.className = "savedstat"; st.textContent = t("stat.atk") + data.base.atk + "  " + t("stat.def") + data.base.def + "  " + t("stat.spd") + data.base.spd;
+      var cb = champBadge(raw); if (cb) st.appendChild(cb);
       info.appendChild(nm); info.appendChild(st);
       var btns = document.createElement("div"); btns.className = "savedbtns";
       if (!makeRoom) {
@@ -7433,8 +7609,20 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     }
     list.appendChild(bigOption("⚔ " + t("mychar.pick_battle"), t("mychar.pick_battle_desc"), pickForSelfBattle));
     list.appendChild(bigOption("🔥 " + t("mychar.saved_run"), t("mychar.saved_run_desc"), pickForSavedRun));
-    list.appendChild(bigOption("🏆 " + t("watch.tournament"), t("watch.tournament_desc"), startTournament));
-    list.appendChild(bigOption("📊 " + t("watch.league"), t("watch.league_desc"), startLeague));
+    list.appendChild(bigOption("🏆 " + t("watch.tournament"), t("watch.tournament_desc"), function () { chooseWatch("tournament"); }));
+    list.appendChild(bigOption("📊 " + t("watch.league"), t("watch.league_desc"), function () { chooseWatch("league"); }));
+    var champs = buildWatchEntrants().map(function (e) { return { name: e.name, n: winCount(e.raw) }; }).filter(function (c) { return c.n > 0; });
+    if (champs.length) {   // これまでの優勝（つぎの大会を組む目安）
+      champs.sort(function (a, b) { return b.n - a.n; });
+      var line = document.createElement("div"); line.className = "champline";
+      var head = document.createElement("div"); head.textContent = t("watch.champ_head"); line.appendChild(head);
+      champs.forEach(function (c) {
+        var one = document.createElement("span"); one.className = "champbadge"; one.textContent = c.name + " 🏆" + c.n;
+        one.setAttribute("role", "img"); one.setAttribute("aria-label", c.name + " " + t("watch.champ_count", {n: c.n}));
+        line.appendChild(one);
+      });
+      list.appendChild(line);
+    }
     showScreen("mychar");
   }
   function bigOption(title, desc, onclick) {
@@ -7457,6 +7645,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
         var info = document.createElement("span"); info.className = "pickinfo";
         var nm = document.createElement("b"); nm.textContent = data.name || t("common.noname");
         var st = document.createElement("small"); st.textContent = t("stat.atk") + data.base.atk + " " + t("stat.def") + data.base.def + " " + t("stat.spd") + data.base.spd;
+        var badge = champBadge(raw); if (badge) st.appendChild(badge);
         info.appendChild(nm); info.appendChild(st);
         card.appendChild(cv); card.appendChild(info);
         card.onclick = function () { sfx.select(); cb(data, raw); };
@@ -7594,6 +7783,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function beginBattle(f0, f1, opts) {
     battle = { fighters: [f0, f1], roundQueue: [], active: null, over: false, busy: true, round: 0, shake: 0, flash: 0, kind: opts.kind };
     showScreen("battle");
+    var skb = $("skipbtn"); if (skb) { skb.textContent = t("watch.skip"); skb.style.display = (opts.kind === "watch") ? "block" : "none"; }
     if (opts.kind === "solo") { BSPEED = getSoloSpeed(); renderSpeedbar(); watchShowSpeedbar(); }   // ソロバトルは保存済みの倍速を適用してスピードバー表示（self/qr/hotseatは出さず1固定）
     $("name0").textContent = f0.label; $("name1").textContent = f1.label;
     $("name0").style.color = "#5ad6ff"; $("name1").style.color = "#ff9a5a";
@@ -7689,14 +7879,24 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   // 観戦(AIどうし)が終わらない組み合わせの止めどころ: 回復が与えるダメージを上回ると、いつまでも決着しない(2026-12-23)
   // 100ラウンドを過ぎたら毎ターンの回復と吸収を止め、200ラウンドを過ぎたら残りHPの割合が多いほうの勝ちにする
   function watchTired() { return battle.kind === "watch" && battle.round > 100; }
+  // 自分で戦うときも かならず終わる: 300ラウンドを過ぎたら 同じように割合で決める（ふつうの試合はここまで来ないので 何も変わらない）
+  var WATCH_JUDGE_ROUND = 200, PLAY_JUDGE_ROUND = 300;
+  function judgeBattle(limit) {
+    var a = battle.fighters[0], b = battle.fighters[1], ra = a.hp / a.maxHp, rb = b.hp / b.maxHp;
+    var aWins = ra === rb ? Math.random() < 0.5 : ra > rb, win = aWins ? a : b;
+    battle.judged = t(ra === rb ? "battle.judge_even" : "battle.judge", {n: limit, name: win.label});   // 画面に出す理由
+    endBattle(win, aWins ? b : a);
+  }
+  // 判定で決まった試合は 結果の窓にも理由を書く
+  function addJudgeNote() {
+    if (!battle || !battle.judged) return;
+    var d = document.createElement("div"); d.textContent = battle.judged; $("resultsub").appendChild(d);
+  }
   function nextTurn() {
     if (battle.over) return;
     if (battle.roundQueue.length === 0) {
-      if (battle.kind === "watch" && battle.round >= 200) {
-        var wa = battle.fighters[0], wb = battle.fighters[1], ra = wa.hp / wa.maxHp, rb = wb.hp / wb.maxHp;
-        var w0 = ra === rb ? Math.random() < 0.5 : ra > rb;
-        endBattle(w0 ? wa : wb, w0 ? wb : wa); return;
-      }
+      var limit = (battle.kind === "watch") ? WATCH_JUDGE_ROUND : PLAY_JUDGE_ROUND;
+      if (battle.round >= limit) { judgeBattle(limit); return; }
       battle.roundQueue = computeOrder(); battle.round++;
     }
     var idx = battle.roundQueue.shift(), f = battle.fighters[idx];
@@ -8133,10 +8333,10 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function endBattle(winner, loser) {
     if (battle.over) return;
     battle.over = true; battle.busy = true; hideCommands(); $("turnlabel").textContent = ""; updateHud(); stopBGM();
-    pushLog(t("battle.down", {name: loser.label}));
-    sfx.down();
-    playFade(loser.index, function () {
+    var skb = $("skipbtn"); if (skb) skb.style.display = "none";
+    var after = function () {
       if (battle.kind === "watch") {   // 観戦：リザルトは出さず、勝者IDを観戦コントローラへ返す
+        watch.judged = battle.judged || null;
         var wid = (winner.index === 0) ? watch.current.idA : watch.current.idB;
         watchMatchEnd(wid); return;
       }
@@ -8159,7 +8359,11 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       } else if (battle.kind === "qr") showResult("qr", winner);
       else if (battle.kind === "self") showResult("self", winner);
       else showResult("vs", winner);
-    });
+    };
+    if (battle.judged) { pushLog(battle.judged); srSay(battle.judged); bwait(after, 2600); return; }   // 判定は たおれていないので、理由を読む間をとって次へ
+    pushLog(t("battle.down", {name: loser.label}));
+    sfx.down();
+    playFade(loser.index, after);
   }
 
   /* ---------------- リザルト / 連戦インター ---------------- */
@@ -8176,6 +8380,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     $("restartbtn").textContent = t("common.next");
     $("restartbtn").onclick = function () { $("resultoverlay").style.display = "none"; nextSolo(); };
     $("totitlebtn").style.display = "none";
+    addJudgeNote();
     $("resultoverlay").style.display = "flex";
     startResultFx("win");
   }
@@ -8252,6 +8457,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       $("restartbtn").textContent = t("result.retry");
       $("restartbtn").onclick = function () { $("resultoverlay").style.display = "none"; startSoloRun(); };
     }
+    addJudgeNote();
     $("resultoverlay").style.display = "flex";
     startResultFx(fxLevel);
   }
@@ -8342,7 +8548,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function getSoloSpeed() { return (SOLO_SPEEDS.indexOf(settings.soloSpeed) >= 0) ? settings.soloSpeed : 1; }
   function buildWatchEntrants() {
     var saved = loadSaved(), out = [];
-    for (var i = 0; i < saved.length; i++) { var d = decodeFighter(saved[i]); if (d) out.push({ data: d, name: d.name || t("common.noname") }); }   // 欠番（null）はスキップ
+    for (var i = 0; i < saved.length; i++) { var d = decodeFighter(saved[i]); if (d) out.push({ data: d, name: d.name || t("common.noname"), raw: saved[i] }); }   // 欠番（null）はスキップ
     return out;
   }
   function entrantName(id) { return (watchEntrants[id] && watchEntrants[id].name) || t("common.noname"); }
@@ -8353,11 +8559,14 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     watchEntrants = entrants;
     var ids = []; for (var i = 0; i < entrants.length; i++) ids.push(i);
     watch = { type: "tournament", current: null, phaseInfo: null, tourney: { bracket: buildBracket(ids, rngReal), third: null, thirdReady: false, thirdId: null } };
+    openWatchScreen();
+  }
+  function openWatchScreen() {
     watchAdvanceToken++;   // 旧観戦の保留タイマーを無効化
     $("resultoverlay").style.display = "none";   // 前のリザルトが残っていても閉じる
     BSPEED = getWatchSpeed(); renderSpeedbar(); watchShowSpeedbar();
     showScreen("watch"); renderWatchScreen();
-    watchScheduleAdvance(tournamentAdvance, 900);   // 表を少し見せてから開始
+    watchScheduleAdvance(watch.type === "tournament" ? tournamentAdvance : leagueAdvance, 900);   // 表を少し見せてから開始
   }
   function startLeague() {
     var entrants = buildWatchEntrants();
@@ -8365,16 +8574,83 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     watchEntrants = entrants;
     var ids = []; for (var i = 0; i < entrants.length; i++) ids.push(i);
     watch = { type: "league", current: null, phaseInfo: null, league: { ids: ids, matches: pairsToMatches(roundRobinPairs(ids, rngReal)), idx: 0, wins: {}, finalized: [], tasks: [], pf: null, phase: "base" } };
-    watchAdvanceToken++;   // 旧観戦の保留タイマーを無効化
-    $("resultoverlay").style.display = "none";   // 前のリザルトが残っていても閉じる
-    BSPEED = getWatchSpeed(); renderSpeedbar(); watchShowSpeedbar();
-    showScreen("watch"); renderWatchScreen();
-    watchScheduleAdvance(leagueAdvance, 900);
+    openWatchScreen();
+  }
+
+  /* --- とちゅうの保存（localStorage dbvs_watch_resume = {tournament, league}）。1試合おわるごとに書き、最後まで終わったら消す。
+         参加者は 保存コードそのもので持つ。こわれている・参加者が消されている ときは だまって すてて はじめから --- */
+  function readResume() {
+    try { var o = JSON.parse(localStorage.getItem("dbvs_watch_resume") || "{}"); return (o && typeof o === "object" && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; }
+  }
+  function writeResume(o) { try { localStorage.setItem("dbvs_watch_resume", JSON.stringify(o)); } catch (e) {} }
+  function saveResume() {
+    if (!watch) return;
+    var all = readResume();
+    all[watch.type] = { v: 1, raws: watchEntrants.map(function (e) { return e.raw; }), data: watch.type === "tournament" ? watch.tourney : watch.league };
+    writeResume(all);
+  }
+  function clearResume(type) { var all = readResume(); if (!all[type]) return; delete all[type]; writeResume(all); }
+  function validResume(type, st, saved) {
+    if (!st || st.v !== 1 || !Array.isArray(st.raws) || st.raws.length < 2 || !st.data || typeof st.data !== "object") return false;
+    var n = st.raws.length, d = st.data;
+    function isId(x) { return typeof x === "number" && x >= 0 && x < n && x === Math.floor(x); }
+    function isMatch(m) { return !!m && (m.a === null || isId(m.a)) && (m.b === null || isId(m.b)) && (m.winner === null || (isId(m.winner) && (m.winner === m.a || m.winner === m.b))); }
+    function full(m) { return isMatch(m) && m.a !== null && m.b !== null; }
+    function isIds(a) { return Array.isArray(a) && a.every(isId); }
+    function isWins(w) { return !!w && typeof w === "object" && Object.keys(w).every(function (k) { return isId(Number(k)) && typeof w[k] === "number"; }); }
+    for (var i = 0; i < n; i++) if (saved.indexOf(st.raws[i]) < 0 || !decodeFighter(st.raws[i])) return false;
+    if (type === "tournament") {
+      var br = d.bracket;
+      if (!br || br.size !== nextPow2(n) || !Array.isArray(br.rounds)) return false;
+      var count = br.size / 2, r = 0;
+      for (; count >= 1; count /= 2, r++) if (!Array.isArray(br.rounds[r]) || br.rounds[r].length !== count || !br.rounds[r].every(isMatch)) return false;
+      return br.rounds.length === r && (d.third === null || full(d.third)) && (d.thirdId === null || isId(d.thirdId)) && typeof d.thirdReady === "boolean";
+    }
+    if (!isIds(d.ids) || d.ids.length !== n || !Array.isArray(d.matches) || !d.matches.every(full) || !(d.idx >= 0 && d.idx <= d.matches.length)) return false;
+    if (!isWins(d.wins) || (d.phase !== "base" && d.phase !== "resolve")) return false;
+    if (!Array.isArray(d.finalized) || !d.finalized.every(function (f) { return !!f && isId(f.id) && typeof f.rank === "number"; })) return false;
+    if (!Array.isArray(d.tasks) || !d.tasks.every(function (k) {
+      if (!k || typeof k.startRank !== "number") return false;
+      return k.type === "place" ? (Array.isArray(k.groups) && k.groups.every(isIds)) : (k.type === "playoff" && isIds(k.members));
+    })) return false;
+    var pf = d.pf;
+    return pf === null || (!!pf && isIds(pf.members) && Array.isArray(pf.matches) && pf.matches.every(full) && pf.idx >= 0 && pf.idx <= pf.matches.length && isWins(pf.wins) && typeof pf.startRank === "number");
+  }
+  function loadResume(type) {
+    var all = readResume(), st = all[type];
+    if (!st) return null;
+    var ok = false;
+    try { ok = validResume(type, st, loadSaved()); } catch (e) { ok = false; }
+    if (!ok) { clearResume(type); return null; }
+    return st;
+  }
+  function doneMatches(type, st) {   // おわった試合の数（不戦勝は数えない）
+    var d = st.data, n = 0, count = function (m) { if (m.winner !== null && !m.bye) n++; };
+    if (type === "tournament") { d.bracket.rounds.forEach(function (r) { r.forEach(count); }); if (d.third) count(d.third); }
+    else { d.matches.forEach(count); if (d.pf) d.pf.matches.forEach(count); }
+    return n;
+  }
+  function resumeWatch(type, st) {
+    watchEntrants = st.raws.map(function (raw) { var d = decodeFighter(raw); return { data: d, name: d.name || t("common.noname"), raw: raw }; });
+    watch = { type: type, current: null, phaseInfo: null };
+    watch[type === "tournament" ? "tourney" : "league"] = JSON.parse(JSON.stringify(st.data));
+    openWatchScreen();
+  }
+  function chooseWatch(type) {   // とちゅうがあれば「つづきから / はじめから」を選んでもらう
+    var st = loadResume(type), start = (type === "tournament") ? startTournament : startLeague;
+    if (!st) { start(); return; }
+    mycharBack = openMyChar;
+    $("mychar-title").textContent = (type === "tournament") ? t("watch.tournament") : t("watch.league");
+    var list = $("mychar-list"); list.innerHTML = "";
+    list.appendChild(bigOption("▶ " + t("watch.resume"), t("watch.resume_desc", {n: doneMatches(type, st)}), function () { resumeWatch(type, st); }));
+    list.appendChild(bigOption("↺ " + t("watch.restart"), t("watch.restart_desc"), start));
+    showScreen("mychar");
   }
   // 1試合を観戦バトルとして開始（両者AI）。勝者IDは endBattle の watch 分岐→watchMatchEnd 経由で onResult に渡る。
   function playWatchMatch(idA, idB, onResult) {
     if (!watch) return;
     watch.current = { idA: idA, idB: idB, onResult: onResult };
+    watch.judged = null;
     var f0 = buildFighter(watchEntrants[idA].data, { label: entrantName(idA), index: 0, isAI: true });
     var f1 = buildFighter(watchEntrants[idB].data, { label: entrantName(idB), index: 1, isAI: true });
     watchShowSpeedbar();
@@ -8382,8 +8658,33 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   }
   function watchMatchEnd(winnerId) {
     if (!watch || !watch.current) return;
+    fastQ = null;   // 早送りは この試合まで。つぎは ふつうの速さ
     var cb = watch.current.onResult; watch.current = null;
     if (cb) cb(winnerId);
+    saveResume();   // 1試合おわるごとに 途中を のこす
+  }
+  // いまの試合だけを 描画と音なしで 最後まで すすめる。勝ち負けの計算は ふつうに見るときと同じ関数を同じ順に呼ぶ
+  function skipWatchMatch() {
+    if (!watch || !watch.current || fastQ || !battle || battle.kind !== "watch" || battle.over) return;
+    var b = battle, keep = [];
+    stopBGM();
+    $("skipbtn").style.display = "none";
+    fastQ = [];
+    for (var i = 0; i < steps.length; i++) {   // 待っている「つぎの一手」を 引きとる
+      var s = steps[i];
+      if (s.b === b && !s.done) { s.done = true; if (s.fn) fastQ.push(s.fn); } else keep.push(s);
+    }
+    steps = keep;
+    b.shake = 0; b.flash = 0; resetFX();
+    var q = fastQ;
+    function pump() {   // 画面が固まらないように 少しずつ
+      if (fastQ !== q) return;
+      var end = Date.now() + 12;
+      while (fastQ === q && q.length && watch && battle === b && Date.now() < end) q.shift()();
+      if (fastQ !== q) return;
+      if (q.length && watch && battle === b) setTimeout(pump, 0); else fastQ = null;
+    }
+    setTimeout(pump, 0);
   }
   // 観戦進行タイマーの一元スケジューラ: 世代トークンが一致する最新の1本だけが発火できる
   function watchScheduleAdvance(nextFn, ms) {
@@ -8424,6 +8725,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function tournamentFinish() {
     var bracket = watch.tourney.bracket, fm = bracket.rounds[bracket.rounds.length - 1][0];
     var first = fm.winner, second = (fm.winner === fm.a) ? fm.b : fm.a, third = watch.tourney.thirdId;
+    recordChampion("tournament", first);
     var lines = ["🥇 " + entrantName(first), "🥈 " + entrantName(second)];
     if (third != null) lines.push("🥉 " + entrantName(third));
     showWatchVictory(lines.join("\n"));
@@ -8482,6 +8784,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     var lg = watch.league; lg.phase = "done";
     var fin = lg.finalized.slice();
     fin.sort(function (a, b) { if (a.rank !== b.rank) return a.rank - b.rank; return a.id - b.id; });
+    recordChampion("league", fin[0].id);
     var medals = ["🥇", "🥈", "🥉"], lines = [];
     for (var i = 0; i < fin.length; i++) {
       var e = fin[i];
@@ -8489,6 +8792,12 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
       else lines.push(t("watch.rank", {n: e.rank}) + " " + entrantName(e.id) + "（" + t("watch.wins", {n: (lg.wins[e.id] || 0)}) + "）");
     }
     showWatchVictory(lines.join("\n"));
+  }
+
+  function recordChampion(type, id) {   // 大会が最後まで終わった: 途中の保存を消して 優勝を1回数える
+    clearResume(type);
+    var e = watchEntrants[id];
+    if (e && loadSaved().indexOf(e.raw) >= 0) addWin(e.raw);
   }
 
   /* --- 観戦の画面描画 --- */
@@ -8507,7 +8816,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     else if (pi.type === "playoff") label = t("watch.playoff");
     else label = t("watch.next");
     if (pi.a != null && pi.b != null) label += "  " + entrantName(pi.a) + " VS " + entrantName(pi.b);
-    return label;
+    return watch.judged ? label + "\n" + watch.judged : label;
   }
   function renderWatchScreen() {
     if (!watch) return;
@@ -8587,6 +8896,10 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function watchHideSpeedbar() { var sb = $("speedbar"); if (sb) sb.style.display = "none"; }
   function watchCleanup() {
     watch = null; watchEntrants = []; BSPEED = 1; watchHideSpeedbar();
+    fastQ = null;
+    for (var i = 0; i < steps.length; i++) steps[i].done = true;   // やめた試合の「つぎの一手」は すてる
+    steps = [];
+    var skb = $("skipbtn"); if (skb) skb.style.display = "none";
     watchAdvanceToken++;   // 保留中の進行タイマーを無効化
     if (battle && !battle.over) { battle.over = true; battle.busy = true; }   // 観戦中バトルを安全に終息（既存の over ガードで進行が止まる）
   }
@@ -8647,9 +8960,10 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
 
   /* ---------------- Canvas 描画 + エフェクト ---------------- */
   function drawScene() {
+    if (fastQ) return;
     bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.clearRect(0, 0, BW, BH);
     var sx = 0, sy = 0;
-    if (battle && battle.shake > 0) { sx = (Math.random() * 2 - 1) * battle.shake; sy = (Math.random() * 2 - 1) * battle.shake; }
+    if (battle && battle.shake > 0) { sx = (fxRnd() * 2 - 1) * battle.shake; sy = (fxRnd() * 2 - 1) * battle.shake; }
     bctx.save(); bctx.translate(sx, sy);
     bctx.fillStyle = "#0b0f1a"; bctx.fillRect(-14, -14, BW + 28, BH + 28);
     for (var g = 0; g < 18; g++) { bctx.fillStyle = "rgba(120,160,255,0.10)"; bctx.fillRect((g * 53) % BW, (g * 31) % 150, 2, 2); }
@@ -8704,14 +9018,17 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   }
   // ---- エフェクト基盤（軽量・画像なし） ----
   function runFX(dur, draw, done) {
+    if (fastQ) { if (done) fastQ.push(done); return; }   // 早送り中は 演出を とばして つぎの一手へ
     dur = dur / BSPEED;   // 観戦倍速：全アニメの尺を一括で縮める（通常プレイは BSPEED=1 で不変）
-    if (!settings.effects) { drawScene(); if (done) setTimeout(done, 90 / BSPEED); return; }
+    var s = addStep(done);
+    if (!settings.effects) { drawScene(); if (done) setTimeout(function () { runStep(s); }, 90 / BSPEED); else runStep(s); return; }
     var start = performance.now();
     (function frame(now) {
+      if (s.done) return;   // 早送りに 引きつがれた
       var t = (now - start) / dur; if (t > 1) t = 1;
       draw(t);
       if (t < 1) requestAnimationFrame(frame);
-      else { battle.shake = 0; battle.flash = 0; resetFX(); drawScene(); if (done) done(); }
+      else { battle.shake = 0; battle.flash = 0; resetFX(); drawScene(); runStep(s); }
     })(start);
   }
   function resetFX() { for (var i = 0; i < 2; i++) { var f = battle.fighters[i]; f.ox = 0; f.oy = 0; f.rot = 0; f.hitFlash = 0; } }
@@ -8719,7 +9036,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   function pR(x, y, r, w, col, al) { bctx.globalAlpha = al; bctx.strokeStyle = col; bctx.lineWidth = w; bctx.beginPath(); bctx.arc(x, y, Math.max(0.1, r), 0, Math.PI * 2); bctx.stroke(); }
   function pL(x1, y1, x2, y2, w, col, al) { bctx.globalAlpha = al; bctx.strokeStyle = col; bctx.lineWidth = w; bctx.lineCap = "round"; bctx.beginPath(); bctx.moveTo(x1, y1); bctx.lineTo(x2, y2); bctx.stroke(); }
   function pStar(x, y, r, sp, col, al) { bctx.globalAlpha = al; bctx.fillStyle = col; bctx.beginPath(); for (var i = 0; i < sp * 2; i++) { var rr = i % 2 ? r * 0.42 : r, a = i / (sp * 2) * Math.PI * 2 - Math.PI / 2, px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr; if (i === 0) bctx.moveTo(px, py); else bctx.lineTo(px, py); } bctx.closePath(); bctx.fill(); }
-  function pBolt(x1, y1, x2, y2, seg, w, col, al) { bctx.globalAlpha = al; bctx.strokeStyle = col; bctx.lineWidth = w; bctx.lineCap = "round"; bctx.lineJoin = "round"; bctx.beginPath(); bctx.moveTo(x1, y1); for (var i = 1; i < seg; i++) { var fr = i / seg; bctx.lineTo(x1 + (x2 - x1) * fr + (Math.random() * 2 - 1) * 12, y1 + (y2 - y1) * fr); } bctx.lineTo(x2, y2); bctx.stroke(); }
+  function pBolt(x1, y1, x2, y2, seg, w, col, al) { bctx.globalAlpha = al; bctx.strokeStyle = col; bctx.lineWidth = w; bctx.lineCap = "round"; bctx.lineJoin = "round"; bctx.beginPath(); bctx.moveTo(x1, y1); for (var i = 1; i < seg; i++) { var fr = i / seg; bctx.lineTo(x1 + (x2 - x1) * fr + (fxRnd() * 2 - 1) * 12, y1 + (y2 - y1) * fr); } bctx.lineTo(x2, y2); bctx.stroke(); }
   function sparks(x, y, t, n, col, spread, grav) { for (var k = 0; k < n; k++) { var a = k / n * Math.PI * 2 + k * 1.3, rr = t * spread; pC(x + Math.cos(a) * rr, y + Math.sin(a) * rr + (grav ? t * t * 18 : 0), 2.4, col, 1 - t); } }
   function drawCharge(x, y, ct, col) {
     var pulse = 0.5 + 0.5 * Math.sin(ct * Math.PI * 10);
@@ -8895,7 +9212,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
         else if (nm === "アイス" || nm === "絶対零度") { for (var k = 0; k < 8; k++) { var a = k / 8 * Math.PI * 2; pL(tp.x, tp.y, tp.x + Math.cos(a) * bt * 50, tp.y + Math.sin(a) * bt * 50, 3, "#eaffff", 1 - bt); } pR(tp.x, tp.y, 10 + bt * 34, 2, col, 1 - bt); if (nm === "絶対零度") { pR(tp.x, tp.y, 12 + bt * 30, 3, "#bdf2ff", 1 - bt); for (var c2 = 0; c2 < 6; c2++) { var ac2 = c2 / 6 * Math.PI * 2; pL(tp.x + Math.cos(ac2) * 10, tp.y + Math.sin(ac2) * 10, tp.x + Math.cos(ac2) * (10 + bt * 32), tp.y + Math.sin(ac2) * (10 + bt * 32), 3, "#eaffff", 1 - bt); } pStar(tp.x, tp.y, 30 * (1 - bt), 6, "#fff", (1 - bt) * 0.8); } }
         else if (nm === "ダーク") { pR(tp.x, tp.y, 50 * (1 - bt) + 6, 3, col, 1 - bt); for (var k = 0; k < 10; k++) { var a = k / 10 * Math.PI * 2, rr = (1 - bt) * 40; pC(tp.x + Math.cos(a) * rr, tp.y + Math.sin(a) * rr, 3, col, bt < 0.5 ? bt * 2 : 2 - bt * 2); } }
         else if (nm === "ライト") { for (var k = 0; k < 12; k++) { var a = k / 12 * Math.PI * 2; pL(tp.x, tp.y, tp.x + Math.cos(a) * (20 + bt * 44), tp.y + Math.sin(a) * (20 + bt * 44), 2, k % 2 ? "#fff" : col, 1 - bt); } pC(tp.x, tp.y, 28 * (1 - bt), "#fff", (1 - bt) * 0.7); }
-        else if (nm === "サン・ファイア") { battle.flash = 0.5 * (1 - bt); pC(tp.x, tp.y, 42 * (1 - bt) + 10, col, (1 - bt) * 0.65); pC(tp.x, tp.y, 26 * (1 - bt), "#ffe23c", (1 - bt) * 0.8); for (var fp = 0; fp < 8; fp++) { var fw = (9 - fp) * (1 - bt); pC(tp.x + (Math.random() * 2 - 1) * (fw + 2), tp.y - fp * 13 - bt * 26, Math.max(2, fw), fp < 2 ? "#fff" : (fp < 5 ? "#ffd24a" : col), (1 - bt) * 0.9); } pR(tp.x, tp.y, 12 + bt * 46, 3, col, (1 - bt) * 0.8); }
+        else if (nm === "サン・ファイア") { battle.flash = 0.5 * (1 - bt); pC(tp.x, tp.y, 42 * (1 - bt) + 10, col, (1 - bt) * 0.65); pC(tp.x, tp.y, 26 * (1 - bt), "#ffe23c", (1 - bt) * 0.8); for (var fp = 0; fp < 8; fp++) { var fw = (9 - fp) * (1 - bt); pC(tp.x + (fxRnd() * 2 - 1) * (fw + 2), tp.y - fp * 13 - bt * 26, Math.max(2, fw), fp < 2 ? "#fff" : (fp < 5 ? "#ffd24a" : col), (1 - bt) * 0.9); } pR(tp.x, tp.y, 12 + bt * 46, 3, col, (1 - bt) * 0.8); }
         else { for (var k = 0; k < 12; k++) { var a = k / 12 * Math.PI * 2, rr = bt * 36; pC(tp.x + Math.cos(a) * rr, tp.y + Math.sin(a) * rr - (nm === "ファイア" ? bt * 14 : 0), 4 - bt * 2, col, 1 - bt); } pR(tp.x, tp.y, 10 + bt * 40, 3, col, (1 - bt) * 0.8); }
         if (pierce && !reflected) {   // ★貫通の砕け（反射時は壁で表示済みなのでここでは出さない）
           var brot = bt * 1.6;
@@ -8913,13 +9230,16 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
   }
   function playFade(idx, done) {
     var f = battle.fighters[idx], tp = POS[idx], downLbl = t("fx.down");
-    if (!settings.effects) { f.alpha = 0; drawScene(); drawText(tp.x, tp.y - 46, downLbl, "#ff5a6a", 1, 18); if (done) setTimeout(done, 300 / BSPEED); return; }
+    if (fastQ) { f.alpha = 0; if (done) fastQ.push(done); return; }
+    var s = addStep(done);
+    if (!settings.effects) { f.alpha = 0; drawScene(); drawText(tp.x, tp.y - 46, downLbl, "#ff5a6a", 1, 18); setTimeout(function () { runStep(s); }, 300 / BSPEED); return; }
     var dur = 1050 / BSPEED, start = performance.now();
     (function frame(now) {
+      if (s.done) return;
       var t = (now - start) / dur; if (t > 1) t = 1;
       f.alpha = 1 - t; drawScene();
       drawText(tp.x, tp.y - 46, downLbl, "#ff5a6a", Math.min(1, t * 1.4), 18);
-      if (t < 1) requestAnimationFrame(frame); else if (done) done();
+      if (t < 1) requestAnimationFrame(frame); else runStep(s);
     })(start);
   }
   // === 結果オーバーレイ上の演出（勝利テキストの後ろで紙吹雪＆花火）===
@@ -9500,6 +9820,7 @@ window.__jsQR=(function(){var module={exports:{}},exports=module.exports;
     $("qrscan-back").onclick = function () { openQRHub(); };
 
     // 観戦モード：やめる（✕→確認）
+    $("skipbtn").onclick = function () { sfx.select(); skipWatchMatch(); };
     $("watch-quit").onclick = function () {
       sfx.select();
       askBox(t("watch.quit_confirm"), function (ok) {
